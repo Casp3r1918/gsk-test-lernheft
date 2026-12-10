@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GSK-Test 11.12. – Lernheft</title>
+<style>
+:root{--bg:#f5f2ea;--card:#fffdf8;--ink:#1e2430;--mut:#6a6f7b;--line:#ddd6c6;--acc:#9c3b2a;--d:#2c5a86;--o:#a3322d;--ok:#2f7a4d;--okb:#e3f2e7;--bad:#b23a30;--badb:#f8e3df;--hl:#fff3c9}
+@media(prefers-color-scheme:dark){:root{--bg:#16181d;--card:#1f232b;--ink:#e8e6df;--mut:#9aa0ab;--line:#343a46;--acc:#e08a70;--d:#7fb0dc;--o:#e58a80;--ok:#6cc08d;--okb:#1e3a2a;--bad:#ef8a7c;--badb:#44231f;--hl:#3d3520}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:.55rem 1rem;display:flex;gap:1rem;align-items:center}
+header b{font-size:1.02rem;white-space:nowrap}
+#prog{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+#pt{font-size:.85rem;color:var(--mut);white-space:nowrap}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav{position:sticky;top:46px;align-self:start;max-height:calc(100vh - 46px);overflow:auto;padding:1rem .6rem}
+nav h4{margin:.9rem .5rem .25rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+nav a{display:flex;justify-content:space-between;gap:.5rem;padding:.34rem .55rem;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.92rem}
+nav a:hover{background:var(--line)}
+nav a.on{background:var(--ink);color:var(--bg)}
+nav a em{font-style:normal;font-size:.75rem;opacity:.7;white-space:nowrap}
+nav a.done em{color:var(--ok);opacity:1;font-weight:700}
+main{padding:1.2rem 1.2rem 5rem;min-width:0}
+h2{font:700 1.65rem/1.2 Georgia,"Times New Roman",serif;margin:.2rem 0 .3rem;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 1rem;max-width:62ch}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .5rem;border-radius:9px;color:#fff;background:var(--acc)}
+.pill.D{background:var(--d)}.pill.O{background:var(--o)}
+@media(prefers-color-scheme:dark){.pill{color:#111}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin:0 0 .9rem}
+.card h3{margin:0 0 .4rem;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--acc)}
+.card ul{margin:0;padding-left:1.15rem}.card li{margin:.28rem 0;max-width:72ch}
+.card p{margin:.3rem 0;max-width:72ch}
+.zus{background:var(--hl);border-color:transparent}
+.heute{border-left:4px solid var(--d)}
+.pers span{display:block;margin:.3rem 0;max-width:75ch}
+mark{background:var(--hl);color:inherit;padding:0 .15em;border-radius:3px}
+.flow{display:flex;flex-wrap:wrap;gap:.35rem;align-items:stretch;margin:.4rem 0}
+.flow div{flex:1 1 120px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.4rem .55rem;font-size:.86rem;line-height:1.35}
+.flow i{align-self:center;font-style:normal;color:var(--acc);font-weight:700}
+.bars{margin:.4rem 0}.bars div{display:flex;align-items:center;gap:.5rem;font-size:.86rem;margin:.18rem 0}
+.bars span{width:7.5em;flex:none;text-align:right;color:var(--mut)}.bars u{flex:1;text-decoration:none}
+.bars b{display:block;height:15px;border-radius:3px;min-width:2px}.bars em{font-style:normal;width:4.5em;flex:none;font-variant-numeric:tabular-nums}
+figcaption{font-size:.78rem;color:var(--mut);margin-top:.3rem}
+figure{margin:.4rem 0}figure img{max-width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.spec{display:flex;gap:3px;margin:.4rem 0;flex-wrap:wrap}
+.spec div{flex:1 1 90px;padding:.4rem .4rem;border-radius:6px;font-size:.78rem;line-height:1.3;border:2px solid var(--ok);background:var(--bg)}
+.spec div.x{border-color:var(--bad)}.spec b{display:block;font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:.4rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:var(--bg)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin:0 0 .8rem}
+.q .tag{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.q .solved{color:var(--ok);font-weight:700}
+.q p{margin:.15rem 0 .6rem;font-weight:600;max-width:70ch}
+.opt{display:block;position:relative;padding:.5rem .6rem .5rem 2.1rem;border:1px solid var(--line);border-radius:8px;margin:.3rem 0;cursor:pointer}
+.opt input{position:absolute;left:.65rem;top:.72rem;width:1.05rem;height:1.05rem;accent-color:var(--acc)}
+.opt:hover{border-color:var(--mut)}
+.ok{background:var(--okb);border-color:var(--ok)!important}.bad{background:var(--badb);border-color:var(--bad)!important}
+.opt small{display:block;margin-top:.2rem;font-size:.84rem}
+.ok small{color:var(--ok)}.bad small{color:var(--bad)}
+.ord{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;margin:.3rem 0;cursor:pointer}
+.ord b{display:inline-block;width:1.5rem;height:1.5rem;line-height:1.5rem;text-align:center;border-radius:50%;background:var(--line);margin-right:.5rem;font-size:.8rem}
+.ord[data-n] b{background:var(--ink);color:var(--bg)}
+.mrow{display:grid;grid-template-columns:minmax(8em,1fr) 2fr;gap:.5rem;align-items:center;padding:.3rem .4rem;border:1px solid transparent;border-radius:8px;margin:.2rem 0}
+.mrow select{font:inherit;padding:.3rem;max-width:100%;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.btn{font:600 .92rem system-ui;padding:.5rem 1rem;border-radius:8px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;margin:.4rem .4rem 0 0}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.opt:focus-within,.ord:focus-visible,nav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fb{margin-top:.5rem;font-size:.92rem}.fb strong.g{color:var(--ok)}.fb strong.r{color:var(--bad)}
+.fb ol{margin:.3rem 0;padding-left:1.3rem}
+h3.sec{font:700 1.15rem Georgia,serif;margin:1.4rem 0 .6rem}
+textarea{width:100%;min-height:7rem;font:inherit;padding:.6rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+details{margin:.5rem 0;border:1px solid var(--line);border-radius:8px;padding:.45rem .7rem;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+.foot{display:flex;justify-content:space-between;margin-top:1.4rem}
+.score{position:sticky;top:52px;z-index:3;background:var(--ink);color:var(--bg);border-radius:8px;padding:.45rem .8rem;margin-bottom:.8rem;font-weight:600}
+@media(max-width:820px){.wrap{display:block}nav{position:static;max-height:none;display:flex;overflow-x:auto;gap:.3rem;padding:.5rem;border-bottom:1px solid var(--line)}nav h4{display:none}nav a{flex:none;border:1px solid var(--line)}main{padding:1rem .8rem 4rem}.mrow{grid-template-columns:1fr}.bars span{width:5.5em}}
+</style>
+</head>
+<body>
+<header><b>GSK-Test · 11.12.</b><div id="prog"><i></i></div><span id="pt"></span></header>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const KEY='gsk-test-1';let ST={};try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}ST.q=ST.q||{};ST.o=ST.o||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const $=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function flow(a){return '<div class="flow">'+a.map(s=>'<div>'+s+'</div>').join('<i>→</i>')+'</div>'}
+function bars(rows,max,cap){return '<figure class="bars">'+rows.map(r=>`<div><span>${r[0]}</span><u><b style="width:${r[1]/max*100}%;background:${r[3]||'var(--acc)'}"></b></u><em>${r[2]||r[1]}</em></div>`).join('')+(cap?`<figcaption>${cap}</figcaption>`:'')+'</figure>'}
+
+/* ---------- Personen ---------- */
+const P={
+hin:[`Paul von Hindenburg`,`Chef der Obersten Heeresleitung im Krieg; ab 1925 Reichspräsident; regiert ab 1930 über Notverordnungen mit und ernennt 1933 Hitler zum Kanzler`,`D`],
+lud:[`Erich Ludendorff`,`General der Obersten Heeresleitung; Mit-Urheber der Dolchstoßlegende; marschiert 1923 beim Hitler-Putsch mit und wird freigesprochen`,`D`],
+bad:[`Max von Baden`,`Letzter Kanzler des Kaiserreichs; verkündet eigenmächtig die Abdankung des Kaisers und übergibt sein Amt an den SPD-Chef`,`D`],
+ebe:[`Friedrich Ebert`,`SPD-Vorsitzender; übernimmt am 9.11.1918 die Regierung und wird 1919 erster Reichspräsident`,`D`],
+sch:[`Philipp Scheidemann`,`SPD-Politiker; ruft am 9.11.1918 die „deutsche Republik“ aus, um den Spartakisten zuvorzukommen`,`D`],
+lie:[`Karl Liebknecht`,`Anführer des Spartakusbundes (daraus wird die KPD); ruft die „freie sozialistische Republik“ aus; 1919 ermordet`,`D`],
+erz:[`Matthias Erzberger`,`Zentrumspolitiker; unterschreibt am 11.11.1918 den Waffenstillstand – deshalb Zielscheibe der Dolchstoß-Hetze`,`D`],
+rat:[`Walther Rathenau`,`Zentrale Figur der liberalen DDP; 1922 von Rechtsextremen erschossen`,`D`],
+str:[`Gustav Stresemann`,`Nationalliberaler DVP-Politiker; Reichskanzler im Krisenjahr 1923`,`D`],
+bru:[`Heinrich Brüning`,`Zentrumspolitiker; Reichskanzler 1930–32, regiert mit Notverordnungen (Artikel 48) am Parlament vorbei`,`D`],
+pap:[`Franz von Papen`,`Reichskanzler 1932 ohne Mehrheit im Parlament; gehört zu den Konservativen, die Hitler in die Regierung holen und „zähmen“ wollen`,`D`],
+sle:[`Kurt von Schleicher`,`General; letzter Reichskanzler vor Hitler`,`D`],
+hug:[`Alfred Hugenberg`,`Chef der DNVP und Medienunternehmer; kontrolliert große Teile der Presse, Antidemokrat, Bündnispartner Hitlers (Young-Plan-Kampagne, Harzburger Front)`,`D`],
+hit:[`Adolf Hitler`,`Tritt 1919 der DAP bei, ab 1921 Parteichef mit diktatorischen Vollmachten; Putschversuch 1923; am 30.1.1933 zum Reichskanzler ernannt`,`D`],
+goe:[`Joseph Goebbels`,`Steht anfangs dem Strasser-Flügel nahe, wird dann Hitlers wichtigster Propagandist`,`D`],
+ros:[`Alfred Rosenberg`,`Chefideologe der NSDAP und Chefredakteur des „Völkischen Beobachters“`,`D`],
+sti:[`Julius Streicher`,`Antisemitischer Hetzer; schließt sich 1922 mit seiner „Deutsch-Sozialistischen Partei“ der NSDAP an`,`D`],
+sra:[`Gregor Strasser`,`Kopf des „linken“ NSDAP-Flügels (Verstaatlichung, „nationaler Sozialismus“); unterliegt Hitler 1926 in Bamberg`,`D`],
+mus:[`Benito Mussolini`,`Italienischer Faschistenführer; sein „Marsch auf Rom“ 1922 ist Hitlers Vorbild; in Österreich Geldgeber der Heimwehr und Schutzherr von Dollfuß`,`D`],
+kar:[`Kaiser Karl I.`,`Letzter Kaiser; verzichtet am 11.11.1918 „auf jeden Anteil an den Staatsgeschäften“ und muss das Land verlassen`,`Ö`],
+ren:[`Karl Renner`,`Sozialdemokrat; bildet 1918 als Staatskanzler die provisorische Regierung der neuen Republik`,`Ö`],
+sei:[`Ignaz Seipel`,`Christlichsozialer Prälat (Priester); bildet in den 1920er-Jahren fünf Regierungen`,`Ö`],
+bau:[`Otto Bauer`,`Führender Kopf und Theoretiker der Sozialdemokraten; prägt das Linzer Programm 1926`,`Ö`],
+dol:[`Engelbert Dollfuß`,`Christlichsozialer Kanzler ab 1932; schaltet 1933 das Parlament aus und errichtet die Diktatur; 1934 von Nationalsozialisten ermordet`,`Ö`],
+sus:[`Kurt Schuschnigg`,`Kanzler 1934–38; führt die Diktatur weiter, gibt in Berchtesgaden nach und tritt am 11.3.1938 zurück`,`Ö`],
+sey:[`Arthur Seyß-Inquart`,`Österreichischer Nationalsozialist; wird 1938 auf Hitlers Druck Innenminister und für wenige Tage Kanzler`,`Ö`],
+pps:[`Papst Leo XIII. / Pius XI.`,`Erklären (1891 bzw. 1931): Katholizismus und Sozialismus sind unvereinbar`,`Ö`]};
+
+/* ---------- Abschnitte ---------- */
+const S=[
+{id:`start`,g:`Start`,t:`So gehst du vor`,f:start},
+
+{id:`a1`,g:`Teil A · Deutschland`,L:`D`,t:`Kriegsende & Dolchstoßlegende`,l:`November 1918: Der Krieg ist verloren, der Kaiser geht – und eine Lüge vergiftet die neue Republik von Anfang an.`,
+k:[`Herbst 1918: Der Krieg ist verloren. Die <b>Oberste Heeresleitung (OHL)</b> unter Hindenburg und Ludendorff weiß das – sagt es dem Volk aber nicht.`,
+`Trick der OHL: Die Niederlage verkünden und den Waffenstillstand unterschreiben sollen die <b>zivilen Politiker</b>.`,
+`Gleichzeitig verbreitet die OHL die <mark>Dolchstoßlegende</mark>: Das Heer sei „im Felde unbesiegt“ und von inneren und äußeren Feinden verraten worden. Das ist eine Verschwörungserzählung.`,
+`4.11.: Matrosen meutern in Wilhelmshaven und Kiel. Überall entstehen Arbeiter- und Soldatenräte (Vorbild: Bolschewisten in Russland).`,
+`9.11.: Kanzler <b>Max von Baden</b> verkündet eigenmächtig die Abdankung des Kaisers und übergibt sein Amt an <b>Friedrich Ebert</b> (SPD).`,
+`Am selben Tag ruft <b>Philipp Scheidemann</b> (SPD) die „deutsche Republik“ aus – um <b>Karl Liebknecht</b> (Spartakusbund) zuvorzukommen. Zwei Stunden später ruft Liebknecht die „freie sozialistische Republik“ aus.`,
+`Ebert ist entsetzt: Über die Staatsform sollte eine gewählte verfassunggebende Versammlung entscheiden.`,
+`10.11.: Der Kaiser geht ins Exil. 11.11.: <b>Matthias Erzberger</b> (Zentrum) unterschreibt den Waffenstillstand.`],
+z:`Warum glaubten so viele die Dolchstoßlegende? <b>Zivilisten</b> unterschrieben den Waffenstillstand, nicht die Generäle. Zur selben Zeit war daheim <b>Revolution</b>. Die Niederlage kam für das Volk <b>überraschend</b>, weil die OHL sie verschwiegen hatte. So sah es aus, als hätte die Heimat der Front „in den Rücken gestochen“. Folge: Die Militärs bleiben sauber, die Demokraten gelten als „Verräter“ – die Republik startet mit einem Makel.`,
+p:[`hin`,`lud`,`bad`,`ebe`,`sch`,`lie`,`erz`],
+h:`Das Muster gibt es bis heute: Nach einer Niederlage wird die Schuld auf „innere Feinde“ geschoben, statt sie einzugestehen – etwa bei der Erzählung von der „gestohlenen Wahl“. Solche Erzählungen sind gefährlich, weil sie das Vertrauen in die Demokratie zerstören.`,
+q:[
+{m:`Die Dolchstoßlegende … (jede Aussage einzeln prüfen)`,a:[[`behauptet, das deutsche Heer sei nicht militärisch besiegt, sondern aus der Heimat verraten worden.`,1],[`wurde von der SPD erfunden, um den Kaiser zu stürzen.`,0,`Die Oberste Heeresleitung verbreitete sie.`],[`entlastete die militärische Führung von der Verantwortung für die Niederlage.`,1],[`ist historisch richtig: Die Front brach erst wegen der Revolution zusammen.`,0,`Die OHL hatte die Niederlage schon vorher erkannt – sie verschwieg sie nur.`]]},
+{m:`Was geschah am 9. November 1918?`,a:[[`Philipp Scheidemann rief die „deutsche Republik“ aus.`,1],[`Karl Liebknecht rief eine „freie sozialistische Republik“ aus.`,1],[`Friedrich Ebert hatte die Ausrufung der Republik angeordnet.`,0,`Ebert war entsetzt – er wollte eine verfassunggebende Versammlung entscheiden lassen.`],[`Max von Baden verkündete die Abdankung des Kaisers eigenmächtig.`,1]]},
+{s:`Wer unterzeichnete am 11.11.1918 den Waffenstillstand?`,o:[`Matthias Erzberger (Zentrum)`,`Paul von Hindenburg`,`Erich Ludendorff`,`Kaiser Wilhelm II.`],e:`Ein ziviler Politiker – genau das machte die Dolchstoßlegende glaubwürdig.`},
+{r:`Bringe den November 1918 in die richtige Reihenfolge (der Reihe nach anklicken).`,i:[`Matrosen meutern in Wilhelmshaven und Kiel`,`Max von Baden verkündet die Abdankung, Ebert übernimmt`,`Scheidemann ruft die Republik aus`,`Liebknecht ruft die sozialistische Republik aus`,`Der Kaiser geht ins Exil`,`Erzberger unterschreibt den Waffenstillstand`]},
+{m:`Vor welchen Problemen stand die neue Regierung?`,a:[[`Acht Millionen Soldaten mussten wieder eingegliedert werden.`,1],[`Der Parlamentarismus war in der Bevölkerung hoch angesehen.`,0,`Im Gegenteil: Die Geringschätzung des Parlamentarismus war weit verbreitet.`],[`Hunger und Armut mussten bekämpft werden.`,1],[`Der Vertrag von Versailles erleichterte den Wiederaufbau.`,0,`Er erschwerte ihn.`]]}]},
+
+{id:`a2`,g:`Teil A · Deutschland`,L:`D`,t:`Weimarer Republik: Start & Parteien`,l:`Eine moderne Verfassung – aber zu wenige, die sie verteidigen wollen.`,
+k:[`19.1.1919: erste freie Wahlen. <b>Erstmals dürfen Frauen wählen.</b> Wahlbeteiligung: 83 %.`,
+`Die SPD gewinnt (37,9 %). <b>Friedrich Ebert</b> wird Reichspräsident.`,
+`Weil Berlin zu unruhig ist, tagt man in <b>Weimar</b>. Dort entsteht die „Weimarer Verfassung“ – daher der Name der Republik.`,
+`Die Verfassung ist modern: Gleichstellung, Grundrechte, viele Freiheiten. Das war <b>emanzipatorisch</b> – erste Schritte zur Gleichberechtigung (erste Rede einer Frau im Parlament, rund 10 % weibliche Abgeordnete). Aber: Im Alltag wurden Frauen weiter diskriminiert.`,
+`Schwachstelle <mark>Artikel 48</mark>: In Krisen darf der Reichspräsident per <b>Notverordnung</b> ohne Parlament regieren. Ab 1930 wird das zum Hebel gegen die Demokratie.`,
+`Belastung <b>Versailler Vertrag</b> (1919): Er gilt für Deutschland und wird als Demütigung empfunden. Merke: <b>Versailles = Deutschland, St. Germain = Österreich.</b>`,
+`1925 wird <b>Hindenburg</b> Reichspräsident – ein Feldmarschall des Kaisers an der Spitze der Republik.`],
+x:`<div class="card"><h3>Skizze: Parteien von links nach rechts</h3><div class="spec"><div class="x"><b>KPD</b>aus dem Spartakusbund, nie in der Regierung</div><div class="x"><b>USPD</b>1916 von SPD abgespalten, zerfällt 1920</div><div><b>SPD</b>Ebert, gemäßigt sozialistisch</div><div><b>DDP</b>liberal, Rathenau</div><div><b>Zentrum</b>katholisch, Brüning</div><div><b>DVP</b>nationalliberal, Stresemann</div><div class="x"><b>DNVP</b>Hugenberg, Presse-Macht, Antidemokrat</div><div class="x"><b>NSDAP</b>rechtsextrem, antidemokratisch</div></div><figcaption>Grün = trägt die Republik (zumindest zeitweise) · Rot = will ein anderes System</figcaption>
+<figure><img src="bilder/spd-plakat-1919.jpg" alt="SPD-Wahlplakat 1919: Was wollen die Parteien?" style="max-width:340px"><figcaption>SPD-Plakat 1919: Alle anderen wollen angeblich das „alte reaktionäre System“ zurück (Junker-, Pfaffen-, Geldsackherrschaft), die USPD sei ein „Werkzeug der Spartakusrotte“. Nur die SPD stehe für die „Herrschaft des ganzen Volkes“. Argumentiert wird mit Schlagworten und Schwarz-Weiß, nicht mit Sachargumenten.</figcaption></figure></div>`,
+z:`<b>„Demokratie ohne Demokraten“</b>: Es gab eine demokratische Verfassung – aber zu wenige überzeugte Demokraten. Links (KPD) und rechts (DNVP, NSDAP) wollten Parteien das System abschaffen. Militär, Justiz und Beamte dachten oft noch kaisertreu. Viele Bürger sahen die Republik als Kind der Niederlage. Und selbst die Parteien bekämpften einander als Feinde (siehe Plakat).`,
+p:[`ebe`,`rat`,`str`,`bru`,`hug`],
+h:`Auch heute gilt: Eine Verfassung allein schützt keine Demokratie. Sie braucht Menschen und Parteien, die Spielregeln akzeptieren – auch nach einer Wahlniederlage. Notstandsrechte (damals Artikel 48) sind bis heute ein heikler Punkt: Wer kontrolliert die Regierung in der Krise?`,
+q:[
+{m:`Die Wahl vom 19. Jänner 1919:`,a:[[`Frauen durften erstmals wählen.`,1],[`Die Wahlbeteiligung lag bei rund 83 %.`,1],[`Die NSDAP wurde stärkste Partei.`,0,`Die SPD siegte mit 37,9 %. Die spätere NSDAP war gerade erst als winzige DAP gegründet.`],[`Die Nationalversammlung tagte in Weimar, weil man in Berlin Unruhen fürchtete.`,1]]},
+{m:`Parteien der Weimarer Republik:`,a:[[`Die KPD ging aus dem Spartakusbund hervor und war nie an einer Regierung beteiligt.`,1],[`Das Zentrum war eine katholische Partei; aus ihm kam Reichskanzler Brüning.`,1],[`Die DNVP unter Alfred Hugenberg war eine Stütze der Demokratie.`,0,`Hugenberg war Antidemokrat und Unterstützer Hitlers.`],[`Gustav Stresemann gehörte der DVP an.`,1]]},
+{m:`„Demokratie ohne Demokraten“ bedeutet:`,a:[[`In der Weimarer Republik gab es keine freien Wahlen.`,0,`Doch – die Wahlen waren frei.`],[`Große Teile von Parteien, Eliten und Bevölkerung lehnten die Republik ab.`,1],[`Sowohl links als auch rechts gab es Parteien, die das System beseitigen wollten.`,1],[`Die Verfassung selbst war undemokratisch.`,0,`Die Verfassung war sehr modern. Es fehlten die Verteidiger.`]]},
+{s:`Was erlaubte Artikel 48 der Weimarer Verfassung?`,o:[`Der Reichspräsident darf in Krisen per Notverordnung ohne Parlament regieren.`,`Der Reichskanzler darf Parteien verbieten.`,`Das Parlament darf den Reichspräsidenten absetzen.`,`Frauen dürfen wählen.`]},
+{m:`Das SPD-Plakat von 1919 („Was wollen die Parteien?“):`,a:[[`stellt die anderen Parteien als Vertreter des „alten reaktionären Systems“ dar.`,1],[`vergleicht sachlich die Wahlprogramme.`,0,`Es arbeitet mit abwertenden Schlagworten.`],[`empfiehlt die USPD als Bündnispartner.`,0,`Die USPD wird als „Werkzeug der Spartakusrotte“ beschimpft.`],[`nutzt Schlagworte wie Junker-, Pfaffen- und Geldsackherrschaft.`,1]]},
+{s:`Welcher Friedensvertrag galt für Österreich?`,o:[`St. Germain`,`Versailles`,`Young-Plan`,`Römische Protokolle`],e:`Versailles = Deutschland. St. Germain = Österreich.`},
+{m:`War die Weimarer Republik „emanzipatorisch“?`,a:[[`Die Verfassung garantierte die Gleichstellung.`,1],[`Frauen waren ab 1919 im Alltag völlig gleichberechtigt.`,0,`Diskriminierung bestand weiter.`],[`Rund 10 % der Abgeordneten waren Frauen.`,1],[`Man kann von ersten Schritten zur Gleichberechtigung sprechen.`,1]]}]},
+
+{id:`a3`,g:`Teil A · Deutschland`,L:`D`,t:`Inflation 1923 & Goldene Zwanziger`,l:`Erst frisst die Inflation die Ersparnisse, dann kommt der Glanz – aber auf Pump und nicht für alle.`,
+k:[`Problem: riesige Schulden (Kriegsanleihen, Reparationen).`,
+`„Lösung“: Der Staat druckt Geld. Folge: <mark>Geldentwertung</mark> – alles wird rasend teurer. 1923 sind Ersparnisse wertlos. Besonders der Mittelstand verliert und wendet sich von der Republik ab.`,
+`Wende ab 1923/24: Kredite aus dem Ausland (vor allem USA) fließen nach Deutschland, die internationale Isolation endet.`,
+`<b>„Goldene Zwanziger“</b>: Wirtschaft wächst, Warenhäuser entstehen, neue Technologien erleichtern die Arbeit. Der 8-Stunden-Tag bringt Freizeit: Kinos, Theater mit expressionistischen Bühnenbildern, Berlin als Vergnügungs-Hauptstadt.`,
+`Wissenschaft: zuerst Krise (Inflation frisst Vermögen, deutsche Forscher werden international boykottiert). Ausweg: Die Industrie investiert in Forschung.`,
+`<b>Nicht für alle golden:</b> traumatisierte Soldaten, Krankheiten, Großfamilien in winzigen Wohnungen.`,
+`Die NSDAP ist in dieser Zeit bedeutungslos: 1928 nur <b>2,6 %</b>.`],
+z:`Merke die Dynamik: <b>Geht es den Menschen gut, haben Radikale keine Chance.</b> Aber der Aufschwung hängt an US-Krediten. Zieht Amerika das Geld ab, bricht alles zusammen – genau das passiert 1929.`,
+p:[`str`],
+h:`Inflation kennst du von 2022/23 (Energie, Lebensmittel). Auch da: Angst um Erspartes, Wut auf „die da oben“, Zulauf für Protestparteien. Unterschied: Heute gibt es Sozialstaat und eine unabhängige Zentralbank, die gegensteuern – 1923 nicht.`,
+q:[
+{m:`Die Inflation von 1923:`,a:[[`Eine Ursache war, dass der Staat wegen seiner Schulden Geld druckte.`,1],[`Sie vernichtete die Ersparnisse von Millionen Menschen.`,1],[`Die Nationalsozialisten nutzten wertlose Geldscheine für antijüdische Propaganda.`,1,`Sie bedruckten die Rückseiten mit antijüdischen Karikaturen.`],[`Sie stärkte das Vertrauen des Mittelstands in die Republik.`,0,`Sie zerstörte es.`]]},
+{m:`Der Aufschwung ab 1923/24:`,a:[[`wurde von ausländischen Krediten getragen.`,1],[`Deutschland blieb international isoliert.`,0,`Die Isolation endete.`],[`Neue Technologien und Warenhäuser prägten die Zeit.`,1],[`Alle Bevölkerungsschichten profitierten gleichermaßen.`,0,`Viele lebten weiter in Armut und Enge.`]]},
+{m:`Warum steckte die deutsche Wissenschaft in der Krise – und wie kam sie heraus?`,a:[[`Die Inflation hatte Vermögen aufgefressen.`,1],[`Deutsche Wissenschaftler wurden international boykottiert.`,1],[`Der Staat hatte Forschung verboten.`,0],[`Die Industrie investierte in die Forschung.`,1]]},
+{s:`Warum fragt Terra X, ob die 20er „wirklich golden“ waren?`,o:[`Weil neben Glanz und Unterhaltung großes Elend herrschte (Traumata, Krankheit, Wohnungsnot).`,`Weil es damals gar keine Kinos gab.`,`Weil die Wirtschaft durchgehend schrumpfte.`,`Weil nur die NSDAP von „goldenen“ Jahren sprach.`]},
+{s:`Wie viel Prozent erreichte die NSDAP bei der Reichstagswahl 1928?`,o:[`2,6 %`,`18,3 %`,`33,1 %`,`37,3 %`],e:`Stabile Zeiten = schlechte Zeiten für Radikale.`},
+{m:`Achtung, Falle – die Goldenen Zwanziger:`,a:[[`Der 8-Stunden-Tag wurde abgeschafft.`,0,`Er wurde eingeführt.`],[`Berlin verlor als Kulturstadt an Bedeutung.`,0,`Berlin wurde zum Magneten.`],[`Der Aufschwung war unabhängig vom Ausland.`,0,`Er hing an Auslandskrediten.`],[`Die NSDAP war die stärkste Partei.`,0,`2,6 % im Jahr 1928.`]],e:`Ja, es können auch <b>alle</b> Aussagen falsch sein.`}]},
+
+{id:`a4`,g:`Teil A · Deutschland`,L:`D`,t:`Weltwirtschaftskrise 1929`,l:`Der Börsenkrach in New York reißt Deutschland mit – und liefert den Radikalen ihr Publikum.`,
+x:`<div class="card"><h3>Skizze: Vom Börsenkrach zur Radikalisierung</h3>`+flow([`<b>1</b> Boom in den USA – er finanziert auch Deutschland`,`<b>2</b> Massenhaft Aktienkäufe, Kurse steigen zu schnell`,`<b>3</b> Oktober 1929: Anleger verkaufen, Kurse stürzen ab`,`<b>4</b> Kredite werden zurückgefordert – auch aus Deutschland`,`<b>5</b> Banken und Firmen brechen zusammen`,`<b>6</b> Arbeitslosigkeit, Armut`,`<b>7</b> Wut auf die Regierung, antidemokratische Gesinnung`])+bars([[`1928`,1.4,`1,4 Mio.`],[`1929`,1.9,`1,9 Mio.`],[`1930`,3.1,`3,1 Mio.`],[`1931`,4.5,`4,5 Mio.`],[`1932`,5.6,`5,6 Mio.`],[`1933`,4.8,`4,8 Mio.`]],6,`Arbeitslose in Deutschland (gerundete Jahreswerte). Höhepunkt 1932 – im selben Jahr wird die NSDAP stärkste Partei.`)+`</div>`,
+k:[`24./25.10.1929: Börsenkrach in New York („Schwarzer Freitag“).`,
+`Deutschland trifft es besonders hart, weil der Aufschwung auf <b>US-Krediten</b> beruhte. Die werden jetzt abgezogen.`,
+`Die Arbeitslosigkeit explodiert: von rund 3 Millionen auf bis zu 6 Millionen (1932).`,
+`Der Staat spart und <b>kürzt Sozialleistungen</b> → Massenverelendung.`,
+`Politische Folge: Das Interesse an <b>rechten Parteien und Ideologien</b> steigt. Auch die KPD wächst.`],
+z:`Die wichtigste Kette für den Test: <b>Krise → Arbeitslosigkeit → Existenzangst → Wut auf die Demokratie → Erfolg der Extremisten.</b> Die NSDAP profitierte „wie keine andere Partei“ von der Krise. Dasselbe Muster wirkt in Österreich.`,
+h:`Finanzkrise 2008, Corona, Teuerung: Auch heute wachsen in Krisen Protest- und Randparteien. Unterschied: Heute federt der Sozialstaat ab (Arbeitslosengeld, Kurzarbeit), Staaten retten Banken und geben in der Krise Geld aus. Damals wurde gespart – das verschärfte die Not.`,
+q:[
+{r:`Bringe die Kette in die richtige Reihenfolge.`,i:[`Wirtschaftsboom und Aktienfieber in den USA`,`Kurse stürzen ab (Börsenkrach)`,`US-Kredite werden aus Deutschland abgezogen`,`Banken und Unternehmen brechen zusammen`,`Massenarbeitslosigkeit und Armut`,`Zulauf zu antidemokratischen Parteien`]},
+{m:`Die Weltwirtschaftskrise:`,a:[[`begann mit dem Börsenkrach in New York 1929.`,1],[`traf Deutschland kaum, weil es keine Auslandskredite hatte.`,0,`Gerade wegen der US-Kredite traf sie Deutschland besonders hart.`],[`führte dazu, dass die USA ihre Kredite zurücknahmen.`,1],[`ließ die Arbeitslosigkeit bis 1932 auf ihren Höhepunkt steigen.`,1]]},
+{m:`Politische Folgen der Krise in Deutschland:`,a:[[`Die Regierungsfeindlichkeit wuchs.`,1],[`Das Interesse an rechten Ideologien stieg.`,1],[`Die Sozialleistungen wurden großzügig ausgebaut.`,0,`Sie wurden gekürzt.`],[`Die NSDAP profitierte wie keine andere Partei.`,1]]},
+{s:`Warum war Deutschland besonders verwundbar?`,o:[`Weil der Aufschwung der 20er auf ausländischen Krediten beruhte.`,`Weil es keine Industrie hatte.`,`Weil es die meisten Aktien der Welt besaß.`,`Weil der Versailler Vertrag Banken verbot.`]}]},
+
+{id:`a5`,g:`Teil A · Deutschland`,L:`D`,t:`NSDAP: Anfänge, Ziele, Propaganda`,l:`Aus einem Münchner Hinterzimmer-Verein wird durch einen begabten Redner eine „Bewegung“.`,
+k:[`Jänner 1919: In München entsteht die <b>Deutsche Arbeiterpartei (DAP)</b> – eine von vielen antisemitisch-völkischen Splittergruppen.`,
+`Herbst 1919: <b>Adolf Hitler tritt bei</b> (er gründet sie nicht!). Sein Redetalent macht die Partei bekannt.`,
+`Februar 1920, Hofbräuhaus: Umbenennung in <b>NSDAP</b>. Das <b>25-Punkte-Programm</b> ist bewusst unscharf – so kann jeder hineinlesen, was er will.`,
+`1921: Hitler droht mit Austritt und bekommt den Parteivorsitz mit <b>diktatorischen Vollmachten</b>.`,
+`<b>Ziele:</b> aggressiver Antisemitismus · völkische „Volksgemeinschaft“ nur der „arischen“ Deutschen · gegen Parlamentarismus und Parteien · gegen den Versailler Vertrag · gegen das „internationale Judentum“.`,
+`Die NSDAP sieht sich als <b>„Bewegung“</b>, die Massen mobilisiert – nicht als normale Partei.`,
+`<b>Propaganda:</b> Aufmärsche der <b>SA</b> (Sturmabteilung, der Wehrverband) mit Fahnen und Uniformen · Hakenkreuz · Rot als Leitfarbe, vom linken Gegner übernommen und umgedeutet · Plakate, Provokationen · Zeitung „Völkischer Beobachter“ · Bierhallen-Reden, die auf Gefühle zielen. Hitler gibt den „Heilsbringer“ und „Trommler“.`,
+`Anfang der 20er ist die NSDAP fast nur in <b>Bayern</b> stark. Sie lehnt Wahlen ab und will putschen – deshalb ist sie ab 1922 in Preußen verboten.`],
+z:`Erfolgsrezept: <b>einfache Feindbilder + starke Bilder und Symbole + ein „Führer“</b>. Gefühle statt Argumente. Das unscharfe Programm macht die Partei für ganz verschiedene Gruppen wählbar.`,
+p:[`hit`,`ros`,`sti`,`goe`],
+h:`Emotionale Vereinfachung, Sündenböcke, „wir sind keine Partei, wir sind eine Bewegung“, starke Symbole: Diese Werkzeuge nutzen Populisten bis heute. Die Bierhalle von damals ist heute der Social-Media-Feed.`,
+q:[
+{m:`Gründung der NSDAP:`,a:[[`Sie ging aus der DAP hervor, die 1919 in München gegründet wurde.`,1],[`Hitler gründete die DAP.`,0,`Er trat im Herbst 1919 bei.`],[`Die Umbenennung erfolgte 1920 im Münchner Hofbräuhaus.`,1],[`Sie war von Beginn an eine reichsweite Massenpartei.`,0,`Anfangs war sie fast nur in Bayern von Bedeutung.`]]},
+{m:`Ziele der NSDAP:`,a:[[`Kampf gegen den Versailler Vertrag`,1],[`Stärkung des Parlamentarismus`,0,`Sie verachtete Parlament und Parteien.`],[`„Volksgemeinschaft“ der „arischen“ Deutschen`,1],[`Antisemitismus`,1]]},
+{m:`NS-Propaganda:`,a:[[`Aufmärsche der SA mit Fahnen und Uniformen sollten faszinieren.`,1],[`Die Leitfarbe Rot wurde vom linken Gegner übernommen.`,1],[`Das Programm war sehr präzise, damit man die Partei beim Wort nehmen konnte.`,0,`Es war bewusst unscharf formuliert.`],[`Der „Völkische Beobachter“ war die parteieigene Zeitung.`,1]]},
+{s:`Was war die SA?`,o:[`Der uniformierte Wehrverband der NSDAP („Sturmabteilung“)`,`Die Jugendorganisation der NSDAP`,`Die Parteizeitung`,`Ein Bündnis rechter Parteien`]},
+{m:`Hitler in der frühen NSDAP:`,a:[[`Er trat der Partei 1919 bei.`,1],[`Er fiel als begabter Redner auf.`,1],[`Er erhielt 1921 den Vorsitz mit diktatorischen Vollmachten.`,1],[`Er lehnte die Teilnahme an Wahlen zunächst ab.`,1]],e:`Ja, es können auch <b>alle</b> Aussagen richtig sein.`}]},
+
+{id:`a6`,g:`Teil A · Deutschland`,L:`D`,t:`Hitler-Putsch 1923 – der Wendepunkt`,l:`Der Putsch scheitert kläglich. Die Lehre daraus macht die NSDAP erst richtig gefährlich.`,
+x:`<div class="card"><h3>Skizze: Entwicklung der Partei</h3>`+flow([`<b>1919–21</b><br>Splittergruppe → Hitler-Partei`,`<b>1923</b><br>Putschpartei: Gewalt statt Wahlen`,`<b>1923–24</b><br>Verbot, Haft, Krise`,`<b>ab 1925</b><br>Neugründung: Legalität + Führerkult`,`<b>ab 1930</b><br>Massenpartei`])+`</div>`,
+k:[`1923 ist ein Krisenjahr (Inflation, Ausnahmezustand). Viele verachten die Republik. Hitler will das nutzen.`,
+`Vorbild: <b>Mussolinis „Marsch auf Rom“</b> (1922). Hitler plant den „Marsch auf Berlin“.`,
+`<b>9. November 1923, München:</b> Der Putsch endet nach wenigen hundert Metern an der Feldherrnhalle. 4 Polizisten und 14 Putschisten sterben. Mit dabei: <b>Ludendorff</b>.`,
+`Folge: Hitler wird verhaftet, die NSDAP verboten. Eigentlich das Ende.`,
+`<b>Aber:</b> Der Prozess wird zur Bühne. Der Richter sympathisiert, Hitler darf Propagandareden halten, die Zeitungen berichten groß.`,
+`Urteil: Ludendorff freigesprochen. Hitler bekommt 5 Jahre Festungshaft, sitzt aber nur rund 8 Monate. In der Haft schreibt er <b>„Mein Kampf“</b> (Rassenlehre, Sozialdarwinismus). Als Österreicher wird er nicht ausgewiesen.`,
+`Das meint der Satz: Die Justiz war <mark>„auf dem rechten Auge blind“</mark> – gegen rechte Täter urteilte sie auffallend milde.`,
+`<b>Die Lehre: Legalitätstaktik.</b> Ab der Neugründung 1925 will Hitler die Macht nicht mehr durch Putsch, sondern durch <b>Wahlen</b> – um die Demokratie dann abzuschaffen.`,
+`1926, Bamberger Führertagung: Hitler setzt sich gegen den „linken“ Flügel der <b>Brüder Strasser</b> (anfangs auch Goebbels) durch, die Verstaatlichungen wollten. Jetzt gilt: Führerkult, Hitlergruß, Hitler = „Führer“.`,
+`Mitglieder: 27.000 (1925) → 130.000 (1930) → 850.000 (Jänner 1933). SA und Hitler-Jugend ziehen vor allem junge Männer an.`],
+z:`<b>Wendepunkt heißt:</b> Das Ziel bleibt gleich (Republik zerstören), nur die Methode ändert sich (Wahlen statt Putsch). Ohne die milde Justiz wäre Hitlers Karriere 1924 vorbei gewesen.`,
+p:[`hit`,`lud`,`mus`,`sra`,`goe`],
+h:`Gegenwartsfrage: Wie geht ein Rechtsstaat mit Feinden der Demokratie um? Heute spricht man von „wehrhafter Demokratie“: unabhängige Gerichte, Parteiverbote als letztes Mittel, in Österreich das Verbotsgesetz. Die Gefahr, dass jemand die Demokratie mit demokratischen Mitteln abschafft, ist die Lehre aus Weimar.`,
+q:[
+{m:`Der Hitler-Putsch 1923:`,a:[[`Vorbild war Mussolinis „Marsch auf Rom“.`,1],[`Er fand in Berlin statt.`,0,`In München. Berlin war nur das Ziel des geplanten „Marsches“.`],[`Er scheiterte an der Feldherrnhalle.`,1],[`Danach wurde die NSDAP verboten.`,1]]},
+{m:`Prozess und Haft:`,a:[[`Hitler saß die vollen fünf Jahre ab.`,0,`Nur rund acht Monate.`],[`Hitler nutzte den Prozess als Propagandabühne.`,1],[`Ludendorff wurde freigesprochen.`,1],[`Hitler wurde als Österreicher ausgewiesen.`,0,`Genau das geschah nicht – obwohl es zu erwarten gewesen wäre.`]]},
+{s:`„Die Justiz war auf dem rechten Auge blind“ heißt:`,o:[`Gerichte urteilten gegen rechte Täter auffallend milde.`,`Richter durften keine Parteimitglieder sein.`,`Rechte Parteien wurden strenger bestraft als linke.`,`Die Justiz kümmerte sich nicht um Politik.`],e:`Belege im Text: sympathisierender Richter, Bühne für Propaganda, Freispruch für Ludendorff, kurze Haft, keine Ausweisung.`},
+{m:`Warum gilt der Putsch als Wendepunkt?`,a:[[`Danach setzte die NSDAP auf Legalität: Macht durch Wahlen.`,1],[`Hitler gab das Ziel auf, die Republik zu beseitigen.`,0,`Nur die Methode änderte sich.`],[`In der Haft entstand „Mein Kampf“.`,1],[`1925 wurde die Partei neu gegründet.`,1]]},
+{m:`Bamberger Führertagung 1926:`,a:[[`Hitler unterlag dem Strasser-Flügel.`,0,`Hitler setzte sich durch.`],[`Der Strasser-Flügel forderte Verstaatlichungen („nationaler Sozialismus“).`,1],[`Hitler festigte seine Machtstellung in der Partei.`,1],[`Goebbels stand anfangs dem Strasser-Flügel nahe.`,1]]},
+{s:`Warum bekam die NSDAP 1928 trotz wachsender Mitgliederzahl nur 2,6 %?`,o:[`Weil sich Politik und Wirtschaft stabilisiert hatten.`,`Weil sie nicht zur Wahl antreten durfte.`,`Weil Hitler noch in Haft saß.`,`Weil nur Männer wählen durften.`]}]},
+
+{id:`a7`,g:`Teil A · Deutschland`,L:`D`,t:`Der Weg zur Macht 1930–33`,l:`Hitler wird nicht an die Macht gewählt. Er wird hineingehoben – von Leuten, die glaubten, ihn benutzen zu können.`,
+x:`<div class="card"><h3>Skizze: Wahlergebnisse der NSDAP</h3>`+bars([[`1928`,2.6,`2,6 %`],[`Sept. 1930`,18.3,`18,3 %`],[`Juli 1932`,37.3,`37,3 %`],[`Nov. 1932`,33.1,`33,1 %`]],50,`Nie eine absolute Mehrheit – und im November 1932 ging es sogar bergab.`)+`<h3 style="margin-top:.8rem">Die Kanzler-Kette</h3>`+flow([`<b>Brüning</b> (Zentrum)<br>1930–32, Notverordnungen`,`<b>von Papen</b><br>1932`,`<b>von Schleicher</b><br>General`,`<b>Hitler</b><br>ab 30.1.1933`])+`</div>`,
+k:[`1929: Kampagne gegen den <b>Young-Plan</b> (neuer Zahlungsplan für die Reparationen: kleinere Raten, aber Zahlungen bis 1988). Die NSDAP macht gemeinsame Sache mit <b>Hugenbergs DNVP</b>, dem Stahlhelm und dem Alldeutschen Verband. Der Volksentscheid scheitert – aber Hitler wird durch Hugenbergs Presse bekannt und im rechten Lager „salonfähig“.`,
+`Die Weltwirtschaftskrise ist der Nährboden für antikapitalistische, antiliberale und antisemitische Propaganda.`,
+`März 1930: Die Große Koalition zerbricht. <b>Brüning</b> wird Kanzler und regiert mit <b>Artikel 48</b>: Notverordnungen von Reichspräsident Hindenburg ersetzen das Parlament („Präsidialkabinett“).`,
+`September 1930: NSDAP <b>18,3 %</b>, von 12 auf 107 Mandate, zweitstärkste Partei.`,
+`1931 <b>„Harzburger Front“</b>: Hitler und Hugenberg verbünden NSDAP, DNVP und nationalistische Verbände gegen die Republik.`,
+`1932: Hindenburg entlässt Brüning, <b>von Papen</b> folgt. Juli-Wahl: NSDAP <b>37,3 %</b> = stärkste Partei, KPD 14,3 %. Damit will <mark>mehr als die Hälfte der Abgeordneten</mark> die Demokratie abschaffen.`,
+`Hitler pokert: Er lehnt die Vizekanzlerschaft ab und fordert die ganze Macht. Hindenburg weigert sich zunächst.`,
+`Papen stürzt, General <b>von Schleicher</b> folgt. November-Wahl: NSDAP fällt auf 33,1 %, die KPD steigt auf 16,9 %.`,
+`Der Kreis um Hindenburg fürchtet Chaos und Kommunisten. Idee: Hitler in die Regierung holen und seine Beliebtheit für eine autoritäre Herrschaft nutzen.`,
+`<b>30. Jänner 1933: Hindenburg ernennt Hitler zum Reichskanzler</b> – nicht durch Wahlsieg, sondern durch eine Abmachung einer kleinen konservativen Gruppe.`,
+`Innerhalb von zwei Jahren schaltet Hitler seine konservativen Partner aus und errichtet die Diktatur.`],
+z:`Drei Dinge mussten zusammenkommen: <b>(1) Krise</b> – Millionen Arbeitslose suchen eine „letzte Hoffnung“. <b>(2) Ausgehöhlte Demokratie</b> – seit 1930 wird ohnehin am Parlament vorbei regiert. <b>(3) Steigbügelhalter</b> – konservative Eliten unterschätzen Hitler und geben ihm die Macht. Wer wählte NSDAP? Vor allem bisherige Nichtwähler, viel Mittelstand, aber auch Arbeiter und Junge – eine „Volkspartei“ des Protests.`,
+p:[`hin`,`bru`,`pap`,`sle`,`hug`,`hit`],
+h:`Die Debatte „Darf man mit Extremisten koalieren, um sie zu zähmen?“ (heute oft „Brandmauer“ genannt) hat hier ihren Ursprung. Ebenso die Warnung vor dem Regieren per Dekret: Wenn das Parlament dauerhaft umgangen wird, gewöhnen sich alle an eine Politik ohne Kontrolle.`,
+q:[
+{m:`Hitler wird Reichskanzler:`,a:[[`Er wurde von Reichspräsident Hindenburg ernannt.`,1],[`Die NSDAP hatte zuvor die absolute Mehrheit gewonnen.`,0,`Ihr bestes Ergebnis in freien Wahlen: 37,3 %.`],[`Konservative Politiker glaubten, seine Popularität für sich nutzen zu können.`,1],[`Er kam 1933 durch einen gewaltsamen Putsch an die Macht.`,0,`Der Putsch war 1923 – und scheiterte.`]]},
+{m:`Wahlergebnisse der NSDAP:`,a:[[`1928 erreichte sie nur 2,6 %.`,1],[`1930 wurde sie mit 18,3 % zweitstärkste Partei.`,1],[`Im Juli 1932 wurde sie stärkste Partei.`,1],[`Im November 1932 legte sie weiter zu.`,0,`Sie fiel von 37,3 auf 33,1 %.`]]},
+{m:`Die Regierungen ab 1930:`,a:[[`Sie stützten sich auf Artikel 48 statt auf eine Mehrheit im Parlament.`,1],[`Brüning war Politiker der Zentrumspartei.`,1],[`Reichspräsident war in dieser Zeit Friedrich Ebert.`,0,`Seit 1925 war es Hindenburg.`],[`Sie waren vom Volk durch Wahlen legitimiert.`,0,`Eben nicht – das trieb der NSDAP Protestwähler zu.`]]},
+{r:`Wer war wann Reichskanzler? Ordne.`,i:[`Heinrich Brüning`,`Franz von Papen`,`Kurt von Schleicher`,`Adolf Hitler`]},
+{m:`Die Kampagne gegen den Young-Plan 1929:`,a:[[`Die NSDAP arbeitete mit DNVP und Stahlhelm zusammen.`,1],[`Sie steigerte das Ansehen der Nationalsozialisten im rechten Lager.`,1],[`Der Volksentscheid war erfolgreich und stoppte den Plan.`,0,`Er scheiterte – der Gewinn für Hitler war die Aufmerksamkeit.`],[`Der Young-Plan regelte die Reparationszahlungen neu.`,1]]},
+{s:`Was war die „Harzburger Front“ (1931)?`,o:[`Ein Bündnis von NSDAP, DNVP und nationalistischen Verbänden gegen die Republik`,`Eine Koalition der demokratischen Parteien gegen Hitler`,`Die Kampftruppe der KPD`,`Ein Abschnitt der Westfront im Ersten Weltkrieg`]},
+{m:`Die Wahl vom Juli 1932:`,a:[[`NSDAP und KPD hatten zusammen mehr als die Hälfte der Stimmen.`,1,`37,3 + 14,3 % – eine Mehrheit gegen die Demokratie.`],[`Die KPD gewann in der Krise Stimmen.`,1],[`Hitler nahm danach die angebotene Vizekanzlerschaft an.`,0,`Er lehnte ab und forderte die ganze Macht.`],[`Vor allem bisherige Nichtwähler wurden mobilisiert.`,1]]},
+{m:`Wer unterstützte die NSDAP?`,a:[[`Ausschließlich Arbeiter.`,0],[`Viele Mitglieder kamen aus dem Mittelstand, es gab aber auch einen starken Arbeiteranteil.`,1],[`Besonders Jugendliche und junge Männer fühlten sich angezogen.`,1],[`Sie warb als „Volkspartei“ in allen Schichten.`,1]]}]},
+
+{id:`b1`,g:`Teil B · Österreich`,L:`O`,t:`Republik & St. Germain`,l:`Vom Großreich zum Kleinstaat, den anfangs kaum jemand wollte.`,
+k:[`Herbst 1918: Österreich-Ungarn zerfällt. Staatskanzler <b>Karl Renner</b> (Sozialdemokrat) bildet eine provisorische Regierung.`,
+`11.11.1918: <b>Kaiser Karl I.</b> verzichtet „auf jeden Anteil an den Staatsgeschäften“ und muss das Land verlassen.`,
+`<b>12.11.1918: Ausrufung der Republik „Deutschösterreich“.</b> Auch alle Frauen dürfen jetzt wählen.`,
+`Man hält den Rest-Staat für nicht lebensfähig und fühlt sich deutsch: 1919 erklärt die Nationalversammlung Deutschösterreich zum <b>Bestandteil der Deutschen Republik</b>.`,
+`1919: Wahlen. Koalition aus <b>Sozialdemokraten und Christlichsozialen</b>.`,
+`<mark>Friedensvertrag von St. Germain (1919)</mark>: Nachfolgestaaten anerkennen · Gebiete an die Tschechoslowakei, <b>Südtirol an Italien</b>, Teile der Untersteiermark an das Königreich der Serben, Kroaten und Slowenen · <b>Burgenland kommt zu Österreich</b> · neuer Name „Republik Österreich“ · <b>Anschlussverbot!</b>`,
+`1920: Die Koalition zerbricht. Ab jetzt regieren die Christlichsozialen mit den Großdeutschen. Die Sozialdemokraten bleiben bis zum Ende der Republik in Opposition.`,
+`Der christlichsoziale Prälat <b>Ignaz Seipel</b> bildet fünf Regierungen. 1923 entsteht der <b>Republikanische Schutzbund</b> als bewaffneter Arm der Sozialdemokraten.`],
+z:`Parallele zu Deutschland: verlorener Krieg → Kaiser weg → Republik → Friedensvertrag als Demütigung. Besonderheit Österreich: Der Staat zweifelt an sich selbst („Anschluss“-Wunsch). Und ab 1920 gibt es keine Zusammenarbeit der großen Lager mehr – der Graben wird immer tiefer.`,
+p:[`kar`,`ren`,`sei`],
+h:`Dass Österreich ein eigener, lebensfähiger Staat ist, ist heute selbstverständlich – 1918 war es das nicht. Das Anschlussverbot steht übrigens auch wieder im Staatsvertrag von 1955.`,
+q:[
+{m:`Die Gründung der Republik:`,a:[[`Am 12.11.1918 wurde die Republik „Deutschösterreich“ ausgerufen.`,1],[`Kaiser Karl verzichtete auf jeden Anteil an den Staatsgeschäften.`,1],[`Karl Renner war ein christlichsozialer Prälat.`,0,`Renner war Sozialdemokrat. Der Prälat ist Seipel.`],[`Frauen erhielten das Wahlrecht.`,1]]},
+{m:`Der Vertrag von St. Germain:`,a:[[`verbot den Anschluss an Deutschland.`,1],[`sprach Südtirol Italien zu.`,1],[`sprach das Burgenland Ungarn zu.`,0,`Umgekehrt: Westungarn kam als Burgenland zu Österreich.`],[`legte den Staatsnamen „Republik Österreich“ fest.`,1]]},
+{s:`Warum wollten 1918/19 viele den Anschluss an Deutschland?`,o:[`Der Kleinstaat galt als nicht lebensfähig, und man verstand sich als deutsch.`,`Weil Hitler in Deutschland regierte.`,`Weil der Vertrag von St. Germain es verlangte.`,`Weil Italien damit drohte, Österreich zu besetzen.`]},
+{m:`Regierungen der 1920er:`,a:[[`1919 regierten Christlichsoziale und Sozialdemokraten gemeinsam.`,1],[`Ab 1920 regierten die Sozialdemokraten allein.`,0,`Sie gingen in Opposition.`],[`Ignaz Seipel bildete mehrere Regierungen.`,1],[`Ab 1920 koalierten die Christlichsozialen mit den Großdeutschen.`,1]]}]},
+
+{id:`b2`,g:`Teil B · Österreich`,L:`O`,t:`Zwei Lager & ihre Privatarmeen`,l:`Zwei fast gleich starke Blöcke, die einander für lebensgefährlich halten – und sich bewaffnen.`,
+x:`<div class="card"><h3>Skizze: Die Lager</h3><table><tr><th></th><th>Sozialdemokraten („Rote“)</th><th>Christlichsoziale („Schwarze“)</th></tr><tr><td>Anhänger</td><td>Arbeiter, Städte, Wien</td><td>Bauern, Bürgertum, katholische Kirche</td></tr><tr><td>Köpfe</td><td>Otto Bauer, Karl Renner</td><td>Ignaz Seipel, später Dollfuß</td></tr><tr><td>Wehrverband</td><td><b>Republikanischer Schutzbund</b></td><td><b>Heimwehr</b>, Frontkämpfer</td></tr><tr><td>Zeitung</td><td>Arbeiterzeitung</td><td>Reichspost</td></tr><tr><td>Schlüsseltext</td><td>Linzer Programm 1926</td><td>Korneuburger Eid 1930 (Heimwehr)</td></tr><tr><td>Angst vor</td><td>Faschismus, Herrschaft der Kirche</td><td>Bolschewismus, „roter Diktatur“</td></tr></table><p>Drittes, kleines Lager: <b>Deutschnationale</b> (Großdeutsche, Landbund) – schrumpft ständig.</p>`+bars([[`1919 SD`,40.8,`40,8 %`,`var(--o)`],[`1919 CS`,35.9,`35,9 %`,`var(--ink)`],[`1923 SD`,39.6,`39,6 %`,`var(--o)`],[`1923 CS`,45.0,`45,0 %`,`var(--ink)`],[`1930 SD`,41.1,`41,1 %`,`var(--o)`],[`1930 CS`,35.7,`35,7 %`,`var(--ink)`],[`1919 DN`,20.8,`20,8 %`,`var(--d)`],[`1923 DN`,12.8,`12,8 %`,`var(--d)`]],60,`Nationalratswahlen (SD = Sozialdemokraten, CS = Christlichsoziale, DN = Deutschnationale). Deine drei Aussagen: CS steigen 1919–1923 und fallen 1930 auf 35,7 % · SD sind 1919 und 1930 stimmenstärkste Partei · DN sinken ständig.`)+`<figure><img src="bilder/plakate-1920.jpg" alt="Wahlplakate 1920 der Sozialdemokraten und Christlichsozialen"><figcaption>Wahlplakate 1920. Links SD „Kehrt aus!“: Ein Arbeiter fegt Thron, Krone, Offiziere und Reiche weg. Rechts CS „Deutsche Christen – rettet Österreich!“: Der Adler wird von einer Schlange gewürgt, deren Kopf als antisemitisches Zerrbild gezeichnet ist. Beide zeigen den Gegner nicht als Mitbewerber, sondern als Unrat bzw. tödliche Gefahr.</figcaption></figure></div>`,
+k:[`<b>Paramilitärisch</b> heißt: wie Militär organisiert, uniformiert und bewaffnet – aber keine staatliche Armee. Es sind die „Privatarmeen“ der Lager.`,
+`<b>Schutzbund → Sozialdemokraten. Heimwehr und Frontkämpfer → rechtes, christlichsoziales Lager.</b>`,
+`Die Kirche steht fest auf einer Seite: Laut Papst Leo XIII. (1931 von Pius XI. bekräftigt) sind <b>Katholizismus und Sozialismus unvereinbar</b>.`,
+`<b>Italien (Mussolini)</b> unterstützt die Heimwehr mit Geld und Waffen. Sein Interesse: ein unabhängiges Österreich als Puffer gegen Deutschland (Brennergrenze, Südtirol!), Einfluss im Donauraum und das Ende der Sozialdemokratie.`,
+`<b>Linzer Programm 1926 (Sozialdemokraten):</b> Die Macht soll demokratisch erobert werden. Aber: Wehrt sich die Bourgeoisie mit Gewalt, werde man ihren Widerstand „mit den Mitteln der Diktatur“ brechen. Gemeint als Notwehr – die Gegner hören nur „Diktatur“.`,
+`<b>Korneuburger Eid 1930 (Heimwehr):</b> „Wir verwerfen den westlichen demokratischen Parlamentarismus und den Parteienstaat.“ Man will „nach der Macht im Staate greifen“, kämpft gegen marxistischen Klassenkampf und liberalen Kapitalismus und schwört auf Gottesglauben, harten Willen und das Wort der Führer. Das ist offen faschistisch.`],
+z:`Die Spirale: Jede Seite liest die Texte der anderen als Beweis, dass sie unterworfen werden soll. Also rüstet man auf – was die andere Seite wieder als Bedrohung sieht. Weil die Lager fast gleich stark sind, kann keines gewinnen, und keines will nachgeben. Das Demokratieverständnis fehlt auf beiden Seiten: Der Gegner ist Feind, nicht Mitbewerber.`,
+p:[`bau`,`sei`,`mus`,`pps`],
+h:`Lagerdenken und Feindbilder im Wahlkampf gibt es auch heute – aber ohne Privatarmeen. Die Zweite Republik zog die Lehre: Große Koalition, Sozialpartnerschaft, Kompromiss. Frage für Blatt 2: Wo beginnt heute gefährliche Polarisierung (Hass im Netz, Entmenschlichung des Gegners)?`,
+q:[
+{m:`Die Wehrverbände:`,a:[[`Der Republikanische Schutzbund gehörte zu den Sozialdemokraten.`,1],[`Die Heimwehr gehörte zu den Sozialdemokraten.`,0,`Sie gehörte zum rechten, christlichsozialen Lager.`],[`Die Frontkämpfer standen den Christlichsozialen nahe.`,1],[`Paramilitärische Verbände sind Teil des staatlichen Heeres.`,0,`Eben nicht – es sind bewaffnete Parteitruppen.`]]},
+{m:`Italien und Österreich:`,a:[[`Mussolini unterstützte die Heimwehr.`,1],[`Italien wollte den Anschluss Österreichs an Deutschland fördern.`,0,`Italien wollte ein unabhängiges Österreich als Puffer.`],[`Italien hatte wegen Südtirol und der Brennergrenze ein Interesse an einem eigenständigen Österreich.`,1],[`Italien unterstützte den Schutzbund.`,0]]},
+{m:`Das Linzer Programm 1926:`,a:[[`stammt von der Sozialdemokratie.`,1],[`fordert die sofortige Abschaffung der Demokratie.`,0,`Die Macht soll „in den Formen der Demokratie“ ausgeübt werden.`],[`droht für den Fall gewaltsamen Widerstands mit den „Mitteln der Diktatur“.`,1],[`wurde vom Gegner als Drohung mit einer roten Diktatur gelesen.`,1]]},
+{m:`Der Korneuburger Eid 1930:`,a:[[`ist ein Bekenntnis der Heimwehr.`,1],[`bekennt sich zum demokratischen Parlamentarismus.`,0,`Er verwirft ihn ausdrücklich.`],[`kündigt an, nach der Macht im Staat zu greifen.`,1],[`richtet sich gegen Marxismus und gegen liberalen Kapitalismus.`,1]]},
+{m:`Wahlergebnisse 1919–1930:`,a:[[`Die Sozialdemokraten waren 1919 und 1930 stimmenstärkste Partei.`,1],[`Die Christlichsozialen legten von 1919 bis 1923 zu.`,1],[`Die Deutschnationalen gewannen stetig dazu.`,0,`Sie verloren stetig.`],[`Die Sozialdemokraten erreichten nie die absolute Mehrheit.`,1,`Höchstwert: 42 %.`]]},
+{m:`Die Wahlplakate von 1920:`,a:[[`Das SD-Plakat zeigt einen Arbeiter, der die alten Mächte wegfegt.`,1],[`Das CS-Plakat arbeitet mit einem antisemitischen Feindbild.`,1],[`Beide Plakate zeigen den Gegner als fairen Mitbewerber.`,0],[`Das CS-Plakat spricht „deutsche Christen“ an.`,1]]},
+{z:`Ordne zu.`,p:[[`Schutzbund`,`Wehrverband der Sozialdemokraten`],[`Heimwehr`,`Wehrverband des rechten Lagers, von Italien gefördert`],[`Linzer Programm`,`Programm der Sozialdemokraten 1926`],[`Korneuburger Eid`,`Absage an die Demokratie 1930`],[`Arbeiterzeitung`,`Zeitung der Sozialdemokraten`],[`Reichspost`,`Zeitung der Christlichsozialen`]]}]},
+
+{id:`b3`,g:`Teil B · Österreich`,L:`O`,t:`Schattendorf & Justizpalastbrand 1927`,l:`Zwei Tote in einem burgenländischen Dorf – und ein Urteil, das Wien in Flammen setzt.`,
+x:`<div class="card"><h3>Skizze: Ablauf</h3>`+flow([`<b>1925/26</b><br>Frontkämpfer und Schutzbund gründen Ortsgruppen im Burgenland`,`<b>30.1.1927</b><br>Schüsse von Schattendorf: 2 Tote`,`<b>14.7.1927</b><br>Freispruch der Schützen`,`<b>15.7.1927</b><br>Justizpalast brennt, Polizei schießt: ca. 90 Tote`,`<b>Folge</b><br>Radikalisierung → 1933 → 1934`])+`</div>`,
+k:[`Im Burgenland hatten sich die Parteien geeinigt, keine Wehrverbände zu gründen. Das hält bis 1925/26: Die Frontkämpfer gründen Ortsgruppen, der Schutzbund zieht nach.`,
+`<b>30.1.1927, Schattendorf:</b> Bei einem Zusammenstoß schießen Frontkämpfer aus einem Gasthaus. Tot sind ein Kriegsinvalide und ein Kind – beide auf sozialdemokratischer Seite.`,
+`<b>14.7.1927:</b> Das Geschworenengericht spricht die Schützen <b>frei</b>.`,
+`<b>15.7.1927:</b> Empörte Arbeiter demonstrieren in Wien. Der <b>Justizpalast</b> wird gestürmt und brennt. Die Polizei schießt in die Menge: rund <b>90 Tote</b>, etwa 600 Verletzte.`,
+`Österreich steht am Rand des Bürgerkriegs. Die Heimwehr erhält Auftrieb, das Misstrauen der Arbeiter gegen Staat und Justiz ist endgültig.`,
+`<b>Die Zeitungen (31.1.1927):</b> Die <b>Arbeiterzeitung</b> (SD) titelt „Von Frontkämpfern ermordet“ und spricht von „feigem, infamem Mord“. Die <b>Reichspost</b> (CS) titelt „Schutzbündlerüberfälle auf Frontkämpfer … Ein Lügenüberfall“ und beschuldigt die „Sensationspresse“.`,
+`Deine Farbmarkierung zeigt: viel Text, der die eigenen Anhänger <b>mobilisiert</b> (grün) und den Gegner <b>angreift</b> (rot) – wenig <b>sachliche Information</b> (blau).`],
+z:`Dasselbe Ereignis, zwei völlig verschiedene „Wahrheiten“. Wer nur die Zeitung seines Lagers liest, hält die andere Seite für Mörder bzw. Lügner. So <b>verschärft parteiische Berichterstattung die Gegensätze</b>. Laut Quelle führte Schattendorf indirekt zur Radikalisierung, an deren Ende die Abschaffung der Demokratie 1933 und der Bürgerkrieg 1934 standen.`,
+h:`Filterblasen, parteinahe Medien, „Fake News“-Vorwürfe: Das Problem ist dasselbe, nur schneller. Quellenkritik hilft damals wie heute: Wer schreibt? Für wen? Mit welcher Absicht? Was ist Fakt, was Wertung? Mehrere Quellen vergleichen.`,
+q:[
+{r:`Bringe die Ereignisse in die richtige Reihenfolge.`,i:[`Wehrverbände gründen Ortsgruppen im Burgenland`,`Schüsse von Schattendorf`,`Freispruch der Angeklagten`,`Brand des Justizpalastes`,`Polizei schießt in die Menge`]},
+{m:`Schattendorf, 30.1.1927:`,a:[[`Frontkämpfer erschossen zwei Menschen, darunter ein Kind.`,1],[`Die Todesopfer waren Frontkämpfer.`,0,`Die Opfer standen auf sozialdemokratischer Seite.`],[`Die Angeklagten wurden freigesprochen.`,1],[`Schattendorf liegt in Wien.`,0,`Im Burgenland.`]]},
+{m:`Der Justizpalastbrand:`,a:[[`Auslöser war der Freispruch im Schattendorf-Prozess.`,1],[`Die Polizei ging brutal vor; es gab rund 90 Tote.`,1],[`Die Demonstranten waren vor allem Heimwehrleute.`,0,`Es waren empörte Arbeiter.`],[`Er vertiefte die Spaltung der Gesellschaft.`,1]]},
+{m:`Arbeiterzeitung und Reichspost über Schattendorf:`,a:[[`Die Arbeiterzeitung spricht von Mord durch Frontkämpfer.`,1],[`Die Reichspost gibt dem Schutzbund die Schuld.`,1],[`Beide berichten übereinstimmend und neutral.`,0],[`Der Vergleich zeigt, wie parteiische Presse Gegensätze verschärft.`,1]]},
+{s:`Was ist der beste Umgang mit solchen Quellen?`,o:[`Standort und Absicht der Autoren prüfen und mehrere Quellen vergleichen`,`Der Zeitung glauben, die mehr Details nennt`,`Zeitungen grundsätzlich nicht als Quelle verwenden`,`Die ältere Quelle ist immer die richtige`]}]},
+
+{id:`b4`,g:`Teil B · Österreich`,L:`O`,t:`1933: Ende der Demokratie`,l:`Dollfuß nutzt eine Panne im Parlament – und regiert einfach ohne es weiter.`,
+x:`<div class="card"><h3>Skizze: 1933 im Vergleich</h3><table><tr><th></th><th>Deutschland</th><th>Österreich</th></tr><tr><td>Wer?</td><td>Hitler (NSDAP)</td><td>Dollfuß (Christlichsoziale + Heimwehr)</td></tr><tr><td>Wann?</td><td>30.1.1933 zum Kanzler ernannt</td><td>4.3.1933 Parlament ausgeschaltet</td></tr><tr><td>Hebel</td><td>Artikel 48, Notverordnungen</td><td>Kriegswirtschaftliches Ermächtigungsgesetz von 1917</td></tr><tr><td>Einheitsorganisation</td><td>NSDAP</td><td>Vaterländische Front</td></tr><tr><td>Stütze / Vorbild</td><td>eigene Massenbewegung</td><td>Kirche, Heimwehr, Mussolinis Italien</td></tr></table></div>`,
+k:[`Die Weltwirtschaftskrise trifft auch Österreich. 1929 stärkt eine Verfassungsänderung den Bundespräsidenten. <b>9.11.1930: letzte freie Nationalratswahl</b> der Ersten Republik.`,
+`1932: <b>Engelbert Dollfuß</b> (christlichsozial) wird Kanzler – mit Landbund und Heimatblock (Heimwehr) und knapper Mehrheit.`,
+`<mark>4. März 1933</mark>: Bei einem Streit um eine Abstimmung treten alle <b>drei Nationalratspräsidenten</b> zurück. Das Parlament ist lahmgelegt. Dollfuß nutzt das und lässt es nicht mehr zusammentreten. <b>Beginn des Austrofaschismus.</b>`,
+`Er regiert mit dem <b>„Kriegswirtschaftlichen Ermächtigungsgesetz“ von 1917</b> – per Verordnung, ohne Parlament.`,
+`Dann Schlag auf Schlag: <b>Schutzbund aufgelöst</b> (besteht illegal weiter) · <b>Vaterländische Front</b> als Einheitsbewegung · <b>KPÖ und NSDAP verboten</b> · <b>Anhaltelager</b> für politische Häftlinge.`,
+`11.9.1933, Rede am Wiener Trabrennplatz: Dollfuß verkündet sein Programm – ein autoritärer, christlicher Staat auf <b>ständischer</b> Grundlage (Berufsstände statt Parteien und Klassenkampf).`,
+`1934 folgt die neue Verfassung: „christlicher Bundesstaat auf ständischer Grundlage“. Außenpolitisch lehnt sich Dollfuß an Mussolini an (Römische Protokolle).`],
+z:`Dollfuß kämpft an <b>zwei Fronten</b>: gegen die Sozialdemokraten und gegen die Nationalsozialisten. Er will Österreich vor Hitler retten – indem er selbst eine Diktatur errichtet. Parallele zu Deutschland: Die Demokratie stirbt nicht durch Putsch, sondern durch <b>Regierende, die Notrechte missbrauchen</b>.`,
+p:[`dol`,`mus`],
+h:`Demokratien enden heute selten durch Panzer. Öfter höhlen gewählte Regierungen sie von innen aus: Parlamente umgehen, Gerichte lahmlegen, Notstand zur Dauerlösung machen. Schutz heute: Verfassungsgerichtshof, Gewaltenteilung, freie Medien, EU-Regeln.`,
+q:[
+{m:`Der 4. März 1933:`,a:[[`Alle drei Nationalratspräsidenten traten zurück.`,1],[`Dollfuß ließ sofort Neuwahlen abhalten.`,0,`Er ließ das Parlament nicht mehr zusammentreten.`],[`Dollfuß nutzte die Lage, um ohne Parlament zu regieren.`,1],[`Rechtsgrundlage war ein Ermächtigungsgesetz aus dem Jahr 1917.`,1]]},
+{m:`Maßnahmen des Regimes 1933:`,a:[[`Verbot von KPÖ und NSDAP`,1],[`Gründung der Vaterländischen Front`,1],[`Auflösung des Republikanischen Schutzbundes`,1],[`Errichtung von Anhaltelagern für politische Häftlinge`,1]],e:`Alle vier stimmen.`},
+{m:`Engelbert Dollfuß:`,a:[[`war Sozialdemokrat.`,0,`Christlichsozial.`],[`wurde 1932 Kanzler.`,1],[`regierte mit Unterstützung der Heimwehr.`,1],[`war ein Verbündeter Hitlers.`,0,`Er verbot die NSDAP; sein Schutzherr war Mussolini.`]]},
+{s:`Was war die Vaterländische Front?`,o:[`Die Einheitsorganisation des Regimes, die die Parteien ersetzen sollte`,`Der Wehrverband der Sozialdemokraten`,`Die österreichische NSDAP`,`Ein Militärbündnis mit Italien`]},
+{s:`Was entspricht in Österreich dem deutschen Artikel 48 als Hebel gegen das Parlament?`,o:[`Das Kriegswirtschaftliche Ermächtigungsgesetz von 1917`,`Der Vertrag von St. Germain`,`Das Linzer Programm`,`Der Korneuburger Eid`]},
+{m:`Der „Ständestaat“:`,a:[[`Berufsstände sollten Parteien und Klassenkampf ersetzen.`,1],[`Er verstand sich als christlicher Staat.`,1],[`Ein frei gewähltes Parlament blieb bestehen.`,0],[`Die letzte freie Nationalratswahl hatte 1930 stattgefunden.`,1]]}]},
+
+{id:`b5`,g:`Teil B · Österreich`,L:`O`,t:`Bürgerkrieg & Dollfuß-Mord 1934`,l:`Im Februar schießt das Heer auf Arbeiter, im Juli ermorden Nazis den Kanzler.`,
+k:[`<b>12.–15. Februar 1934: Bürgerkrieg.</b>`,
+`<b>Auslöser:</b> Eine Waffensuche im Linzer Arbeiterheim „Hotel Schiff“. Schutzbündler wehren sich, der Aufstand greift auf Wien und Industriegebiete über.`,
+`<b>Kampfparteien:</b> der (illegale) Republikanische Schutzbund gegen die Regierung Dollfuß mit Bundesheer und Heimwehr.`,
+`<b>Gründe:</b> Parlament ausgeschaltet, Schutzbund verboten, die Arbeiterbewegung wird Schritt für Schritt entmachtet. Die Heimwehr drängt darauf, die „Roten“ endgültig zu zerschlagen.`,
+`<b>Ergebnis:</b> Der Aufstand wird blutig niedergeschlagen. <b>Die Sozialdemokratische Partei wird verboten.</b> Jetzt gibt es keine legale Opposition mehr.`,
+`<b>25. Juli 1934: Juliputsch.</b> Österreichische Nationalsozialisten ermorden Kanzler Dollfuß. Der Putsch scheitert, in einigen Bundesländern wird noch bis August gekämpft.`,
+`30.7.: <b>Kurt Schuschnigg</b> wird Kanzler und führt die Diktatur weiter.`,
+`<b>Erinnerungskultur:</b> Für die <b>SPÖ</b> sind die Februarkämpfer Verteidiger der Demokratie und Dollfuß der Diktator und „Arbeitermörder“. In der <b>ÖVP</b> galt Dollfuß lange als Patriot und Opfer der Nazis, der Österreich gegen Hitler verteidigte. Bis heute wird gestritten.`],
+z:`1934 zerstört das Regime den <b>stärksten möglichen Verbündeten gegen Hitler</b>: die Arbeiterbewegung. Danach stehen sich drei verfeindete Gruppen gegenüber – Regime, Sozialisten im Untergrund, illegale Nazis. Gegen Hitler wird es 1938 keine gemeinsame Front geben.`,
+p:[`dol`,`sus`,`mus`],
+h:`Erinnerung ist nie neutral: Welche Denkmäler stehen, welche Straßen heißen wie, wessen Bild hängt im Parteiklub? Daran sieht man, wie eine Gesellschaft heute zu ihrer Geschichte steht. Der 12. Februar wird bis heute von SPÖ und ÖVP unterschiedlich begangen.`,
+q:[
+{m:`Der Bürgerkrieg im Februar 1934:`,a:[[`Auslöser war eine Waffensuche im Linzer „Hotel Schiff“.`,1],[`Der Schutzbund kämpfte gegen Bundesheer und Heimwehr.`,1],[`Der Schutzbund siegte.`,0,`Der Aufstand wurde blutig niedergeschlagen.`],[`Danach wurde die Sozialdemokratische Partei verboten.`,1]]},
+{m:`Der Juliputsch 1934:`,a:[[`Dollfuß wurde von Nationalsozialisten ermordet.`,1],[`Der Putsch war erfolgreich und führte sofort zum Anschluss.`,0,`Er scheiterte. Der Anschluss kam erst 1938.`],[`Nachfolger wurde Kurt Schuschnigg.`,1],[`Dollfuß wurde von Schutzbündlern ermordet.`,0]]},
+{r:`Ordne 1933/34.`,i:[`Ausschaltung des Parlaments`,`Auflösung des Schutzbundes, Verbot von KPÖ und NSDAP`,`Bürgerkrieg im Februar`,`Verbot der Sozialdemokraten`,`Ermordung von Dollfuß`,`Schuschnigg wird Kanzler`]},
+{m:`Erinnerung an 1934:`,a:[[`Die SPÖ sieht die Februarkämpfer als Verteidiger der Demokratie.`,1],[`In der ÖVP wurde Dollfuß lange als Kämpfer gegen den Nationalsozialismus und als Opfer gesehen.`,1],[`Die Bewertung von Dollfuß ist heute unumstritten.`,0],[`Der Bürgerkrieg dauerte mehrere Jahre.`,0,`Nur wenige Tage (12.–15.2.).`]]},
+{s:`Warum half der Sieg von 1934 langfristig Hitler?`,o:[`Weil mit der Arbeiterbewegung der stärkste Gegner der Nazis ausgeschaltet und verbittert war`,`Weil Dollfuß danach mit Hitler koalierte`,`Weil das Bundesheer aufgelöst wurde`,`Weil die NSDAP danach wieder erlaubt war`]}]},
+
+{id:`b6`,g:`Teil B · Österreich`,L:`O`,t:`Der Weg zum „Anschluss“ 1938`,l:`Schritt für Schritt gibt Schuschnigg nach – bis nichts mehr übrig ist.`,
+x:`<div class="card"><h3>Skizze: Die letzten Schritte</h3>`+flow([`<b>1936</b><br>Juliabkommen: Nazis in die Regierung`,`<b>12.2.1938</b><br>Berchtesgaden: Seyß-Inquart Innenminister`,`<b>9.3.</b><br>Schuschnigg kündigt Volksbefragung an`,`<b>11.3.</b><br>Drohung → Absage, Rücktritt`,`<b>12.3.</b><br>Einmarsch der Wehrmacht`,`<b>10.4.</b><br>„Volksabstimmung“ 99,73 %`])+`</div>`,
+k:[`Schuschnigg steht auf schmaler Basis: Die Arbeiter sind seit 1934 Feinde des Regimes, die illegalen Nazis sowieso.`,
+`Dazu verliert Österreich seine Schutzmacht: Mussolini nähert sich Hitler an.`,
+`<b>1936, Abkommen mit Deutschland:</b> Hitler erkennt formell Österreichs Souveränität an. Der Preis: zwei Vertreter der „nationalen Opposition“ kommen in die Regierung, verhaftete Nazis werden freigelassen.`,
+`<b>12.2.1938, Berchtesgaden:</b> Hitler droht mit Einmarsch. Schuschnigg stimmt zu: <b>Arthur Seyß-Inquart</b> (NSDAP) wird Innenminister, es gibt eine Amnestie, Nazis dürfen politisch aktiv sein.`,
+`<b>9.3.:</b> Schuschnigg wagt die Flucht nach vorn und kündigt für den 13.3. eine <b>Volksbefragung</b> über die Selbständigkeit an.`,
+`<b>11.3.:</b> Militärische Drohungen → Absage der Befragung, Schuschnigg tritt zurück, Seyß-Inquart wird Kanzler.`,
+`<b>12.3.1938:</b> Die Wehrmacht marschiert <b>unter Jubel</b> ein. Sofort beginnen Verhaftungswellen.`,
+`15.3.: Hitler spricht am Heldenplatz. 10.4.: „Volksabstimmung“ mit <b>99,73 %</b> – unter Druck und Propaganda, also nicht frei.`],
+z:`<b>Warum gilt der Austrofaschismus als Wegbereiter?</b> (1) Die Demokratie war schon seit 1933 tot – niemand musste sie mehr abschaffen. (2) Die Arbeiterbewegung, der stärkste Gegner der Nazis, war zerschlagen und hatte keinen Grund, dieses Regime zu verteidigen. (3) Die Menschen waren an Diktatur, Führerkult, Einheitsbewegung und Lager gewöhnt; Strukturen wie die Anhaltelager wurden von den Nazis übernommen. (4) Wirtschaftliche Not und der alte Anschluss-Wunsch machten Hitlers Versprechen attraktiv. <b>Wichtig:</b> Dollfuß und Schuschnigg wollten den Anschluss <i>nicht</i> – sie haben ihn ungewollt erleichtert.`,
+p:[`sus`,`sey`,`hit`,`mus`],
+h:`Ein großer Staat erpresst einen kleinen Nachbarn, marschiert ein und lässt danach „abstimmen“: Dieses Muster kennt man auch aus der Gegenwart (Scheinreferenden in besetzten Gebieten). Ergebnisse von 99 % sind ein Warnsignal, kein Beweis. Und: „Österreich als erstes Opfer“ stimmt für den Staat – aber viele Österreicher jubelten und machten mit.`,
+q:[
+{r:`Bringe 1938 in die richtige Reihenfolge.`,i:[`Treffen in Berchtesgaden`,`Schuschnigg kündigt eine Volksbefragung an`,`Absage der Befragung und Rücktritt Schuschniggs`,`Einmarsch der Wehrmacht`,`Hitler-Rede am Heldenplatz`,`„Volksabstimmung“ mit 99,73 %`]},
+{m:`Das Abkommen von 1936:`,a:[[`Deutschland erkannte formell die Souveränität Österreichs an.`,1],[`Österreich musste Vertreter der „nationalen Opposition“ in die Regierung nehmen.`,1],[`Verhaftete Nationalsozialisten wurden freigelassen.`,1],[`Es sicherte Österreichs Unabhängigkeit dauerhaft.`,0,`Es war der Anfang vom Ende.`]]},
+{m:`Berchtesgaden, Februar 1938:`,a:[[`Hitler drohte mit einem Einmarsch.`,1],[`Seyß-Inquart wurde Innenminister.`,1],[`Die NSDAP blieb in Österreich weiterhin streng verboten.`,0,`Amnestie – Nazis durften wieder politisch aktiv sein.`],[`Das Treffen fand in Wien statt.`,0]]},
+{m:`März 1938:`,a:[[`Die Volksbefragung fand am 13.3. statt und ging für die Unabhängigkeit aus.`,0,`Sie wurde unter Druck abgesagt.`],[`Die Wehrmacht marschierte unter Jubel ein.`,1],[`Es kam sofort zu Verhaftungswellen.`,1],[`Seyß-Inquart wurde nach Schuschniggs Rücktritt Kanzler.`,1]]},
+{m:`Die „Volksabstimmung“ vom 10.4.1938 (99,73 %):`,a:[[`beweist die freie Zustimmung der Bevölkerung.`,0,`Unter Druck und Propaganda gibt es keine freie Wahl.`],[`fand erst nach dem Einmarsch statt.`,1],[`steht im Infoblatt bewusst unter Anführungszeichen.`,1],[`fand noch vor Schuschniggs Rücktritt statt.`,0,`Der Rücktritt war schon am 11.3.`]]},
+{m:`Austrofaschismus als Wegbereiter:`,a:[[`Die Demokratie war schon vor 1938 beseitigt.`,1],[`Die Arbeiterbewegung als Gegner der Nazis war zerschlagen.`,1],[`Dollfuß und Schuschnigg strebten den Anschluss an Deutschland an.`,0,`Sie wollten ein unabhängiges Österreich und bekämpften die Nazis.`],[`Autoritäre Strukturen und Lager konnten von den Nazis übernommen werden.`,1]]}]},
+
+{id:`b7`,g:`Teil B · Österreich`,L:`O`,t:`Begriffe & Dollfuß-Debatte`,l:`War das wirklich „Faschismus“? Und soll man Dollfuß ein Museum widmen?`,
+x:`<div class="card"><h3>Skizze: Faschismus-Check</h3><table><tr><th>Merkmal des Faschismus</th><th>Österreich 1933–38</th></tr><tr><td>Führerprinzip</td><td>✓ Kanzler als „Führer“</td></tr><tr><td>Einheitspartei, keine Opposition</td><td>✓ Vaterländische Front, Parteienverbot</td></tr><tr><td>gegen Demokratie und Marxismus</td><td>✓ Parlament ausgeschaltet, SD verboten</td></tr><tr><td>Gewalt, Wehrverbände, Lager</td><td>✓ Heimwehr, Anhaltelager, Zensur</td></tr><tr><td>Massenbewegung von unten</td><td>✗ von oben verordnet, wenig Begeisterung</td></tr><tr><td>Eroberungspolitik</td><td>✗ wollte nur den Staat erhalten</td></tr><tr><td>Weltanschauung</td><td>≠ stark katholisch geprägt statt Rassenlehre</td></tr></table></div>`,
+k:[`<b>„Austrofaschismus“</b> betont die Nähe zum italienischen Faschismus. Den Begriff verwendet eher die politische Linke.`,
+`<b>„Ständestaat“</b> war die Selbstbezeichnung des Regimes. Sie klingt harmloser, als es war – und wird eher im konservativen Lager verwendet.`,
+`Alternativen: <b>„Dollfuß-Schuschnigg-Diktatur“</b>, <b>„Kanzlerdiktatur“</b>, auch „Klerikalfaschismus“ oder „Halbfaschismus“.`,
+`Mögliches Urteil: Eine <b>Diktatur</b> war es eindeutig. Ob sie <b>voll faschistisch</b> war, ist umstritten (siehe Tabelle). Schon die Wortwahl verrät den Standpunkt.`,
+`<b>Engelbert Dollfuß:</b> geboren 1892 in Texing (Niederösterreich), Bauernsohn, auffallend klein, christlichsozial, Kanzler 1932–34. Er zerstörte die Demokratie und ließ auf Arbeiter schießen – und wurde selbst von Nazis ermordet. Danach entstand ein Märtyrerkult.`,
+`<b>Dollfuß-Museum Texingtal</b> (sein Geburtshaus): galt lange als unkritische Gedenkstätte. Die Debatte flammte auf, als der Bürgermeister der Gemeinde 2021 Innenminister wurde. Seither geht es um Neugestaltung oder Schließung.`,
+`<b>Kernfrage (deine Notiz):</b> Soll er als Verteidiger Österreichs geehrt werden – oder muss seine Rolle als Zerstörer der Demokratie und Diktator im Mittelpunkt stehen?`],
+z:`<b>Perspektiven zum Museum:</b> (1) Kritiker (Historiker, eher SPÖ/Grüne): keine Verehrung eines Diktators – schließen oder völlig neu und kritisch gestalten. (2) Verteidiger (eher konservativ, Teile des Ortes): Patriot, Gegner Hitlers, Mordopfer, Teil der Ortsgeschichte. (3) Mittelweg: ein Lernort, der beides zeigt. Für ein gutes Urteil nennst du <b>beide Seiten</b> und entscheidest dich dann begründet.`,
+p:[`dol`,`sus`],
+h:`Die Frage „ehren oder einordnen?“ stellt sich heute überall: bei Straßennamen, Denkmälern, Museen. Ein möglicher Maßstab: Erinnern ja – aber mit Kontext, nicht als Verehrung.`,
+q:[
+{m:`Merkmale des Faschismus sind:`,a:[[`Führerprinzip`,1],[`Mehrparteiensystem`,0],[`Kampf gegen Marxismus und Demokratie`,1],[`Gewalt durch paramilitärische Verbände`,1]]},
+{m:`Austrofaschismus im Vergleich:`,a:[[`Die Vaterländische Front war von oben verordnet und keine gewachsene Massenbewegung.`,1],[`Das Regime stützte sich stark auf die katholische Kirche.`,1],[`Das Regime betrieb eine aggressive Eroberungspolitik.`,0],[`Parlament und Parteien waren ausgeschaltet.`,1]]},
+{m:`Die Begriffe:`,a:[[`„Ständestaat“ war die Selbstbezeichnung des Regimes.`,1],[`„Austrofaschismus“ wird vor allem im konservativen Lager verwendet.`,0,`Eher von links; konservativ sagt man eher „Ständestaat“.`],[`„Kanzlerdiktatur“ ist eine alternative Bezeichnung.`,1],[`Die Wortwahl verrät oft den politischen Standpunkt.`,1]]},
+{m:`Engelbert Dollfuß:`,a:[[`schaltete 1933 das Parlament aus.`,1],[`war Mitglied der NSDAP.`,0],[`wurde von Nationalsozialisten ermordet.`,1],[`wird je nach politischem Lager unterschiedlich bewertet.`,1]]},
+{s:`Was wurde am Dollfuß-Museum in Texingtal vor allem kritisiert?`,o:[`Dass es Dollfuß eher verehrte, als ihn kritisch einzuordnen`,`Dass es zu wenige Besucher hatte`,`Dass es Dollfuß als Nationalsozialisten darstellte`,`Dass es in Wien statt in Niederösterreich steht`]}]},
+
+{id:`pers`,g:`Training`,t:`Personen-Trainer`,f:pers},
+{id:`offen`,g:`Training`,t:`Blatt 2: Offene Aufgaben`,f:offen},
+{id:`test`,g:`Training`,t:`Probetest (Blatt 1)`,f:probe}
+];
+
+/* ---------- Blatt 2 ---------- */
+const O=[
+{t:`Skizziere den Aufstieg der NSDAP von 1919 bis zur Machtübernahme.`,b:[`„Skizzieren“ = in Stichworten oder kurzen Sätzen den Ablauf zeigen. Kein Roman.`,`5 Phasen: Anfänge → Putsch 1923 → Neugründung und Legalität → Durchbruch in der Krise → Ernennung 1933.`,`Zu jeder Phase 1 Ursache nennen (Warum ging es weiter?).`],l:`<b>1. Anfänge (1919–22):</b> Aus der Münchner Splittergruppe DAP wird 1920 die NSDAP. Hitler macht sie als Redner bekannt und übernimmt 1921 die Führung. Antisemitismus, Kampf gegen Versailles und die Republik, Propaganda mit SA und Symbolen.<br><b>2. Putsch (1923):</b> Im Krisenjahr versucht Hitler nach Mussolinis Vorbild den Umsturz und scheitert in München. Verbot, kurze Haft („Mein Kampf“) – die milde Justiz rettet seine Karriere.<br><b>3. Neugründung (ab 1925):</b> Legalitätstaktik – Macht durch Wahlen. Führerkult. Aber in den stabilen Jahren bleibt die Partei klein (1928: 2,6 %).<br><b>4. Durchbruch (1929–32):</b> Young-Plan-Kampagne mit Hugenberg macht Hitler bekannt, die Weltwirtschaftskrise treibt ihm die Wähler zu: 18,3 % (1930), 37,3 % (Juli 1932). Zugleich wird mit Notverordnungen am Parlament vorbei regiert.<br><b>5. Machtübergabe (30.1.1933):</b> Konservative um Hindenburg und Papen wollen Hitler „einrahmen“. Hindenburg ernennt ihn zum Kanzler – ohne dass er je eine Mehrheit hatte.`},
+{t:`Erkläre, warum die Weimarer Republik als „Demokratie ohne Demokraten“ bezeichnet wird.`,b:[`„Erklären“ = Gründe und Zusammenhänge nennen (weil …, deshalb …).`,`Drei Ebenen: Parteien · Eliten · Bevölkerung.`,`Ein Beispiel einbauen (Plakat, Dolchstoßlegende, Justiz 1924).`],l:`Die Verfassung war demokratisch und modern, aber es fehlten Menschen, die sie verteidigten. <b>Parteien:</b> KPD links sowie DNVP und NSDAP rechts wollten das System beseitigen; selbst demokratische Parteien stellten einander als Feinde dar (SPD-Plakat 1919). <b>Eliten:</b> Militär, Justiz und Beamte dachten oft noch kaisertreu – die Justiz war „auf dem rechten Auge blind“ (mildes Urteil gegen Hitler). <b>Bevölkerung:</b> Durch Dolchstoßlegende und Versailler Vertrag galt die Republik vielen als Ergebnis von Verrat und Niederlage; Parlamentarismus wurde geringgeschätzt. In der Krise ab 1929 wählte deshalb eine Mehrheit Parteien, die die Demokratie abschaffen wollten (Juli 1932).`},
+{t:`Vergleiche den Weg in die Diktatur in Deutschland und in Österreich.`,b:[`„Vergleichen“ = Gemeinsamkeiten UND Unterschiede, am Ende ein Satz Fazit.`,`Kriterien: Ausgangslage · Auslöser · Mittel · Träger · Verhältnis zueinander.`],l:`<table><tr><th></th><th>Deutschland</th><th>Österreich</th></tr><tr><td>Gemeinsam</td><td colspan="2">Verlorener Krieg, ungeliebte Republik, bewaffnete Parteiverbände, Weltwirtschaftskrise als Brandbeschleuniger. Die Demokratie wird nicht gestürmt, sondern von Regierenden über Notrechte ausgehöhlt (Art. 48 / Ermächtigungsgesetz 1917). Beides passiert 1933.</td></tr><tr><td>Träger</td><td>Massenbewegung NSDAP, von konservativen Eliten an die Macht gehoben</td><td>Regierung selbst: Christlichsoziale + Heimwehr, gestützt auf Kirche und Italien</td></tr><tr><td>Ideologie</td><td>Rassenlehre, Antisemitismus als Kern, Eroberung</td><td>katholisch-autoritär, „Ständestaat“, will nur den Staat erhalten</td></tr><tr><td>Härte</td><td>totalitäre Diktatur</td><td>autoritäre Diktatur, weniger total</td></tr></table><b>Fazit:</b> Ähnliche Ursachen und Methoden, aber verschiedene Träger und Ziele. Die österreichische Diktatur verstand sich als Bollwerk gegen Hitler – und machte es ihm am Ende leichter.`},
+{t:`Vergleiche die Lage von damals (Krise um 1930) mit heute.`,b:[`Erst die Lage damals in 2–3 Sätzen. Dann heute. Dann: Was ist ähnlich, was anders?`,`Schluss: eine eigene, begründete Einschätzung („Deshalb halte ich …“).`,`Gute Vergleichspunkte: Wirtschaftskrise · Medien · Vertrauen in Politik · Schutzmechanismen.`],l:`<b>Damals:</b> Die Weltwirtschaftskrise machte Millionen arbeitslos, der Staat kürzte Hilfen. Aus Existenzangst wurde Wut auf die Demokratie; radikale Parteien mit einfachen Feindbildern gewannen. Parteizeitungen und Privatarmeen heizten die Stimmung an.<br><b>Heute – ähnlich:</b> Auch nach Finanzkrise, Pandemie und Teuerung wachsen Protestparteien. Feindbilder und Verschwörungserzählungen verbreiten sich – über soziale Medien schneller als je zuvor. Viele misstrauen „denen da oben“.<br><b>Heute – anders:</b> Der Sozialstaat fängt Menschen auf. Es gibt keine bewaffneten Parteitruppen. Verfassungsgericht, Gewaltenteilung und EU schützen die Spielregeln. Und wir kennen die Geschichte.<br><b>Einschätzung:</b> Die Lage ist nicht dieselbe – aber die Mechanismen (Krise → Angst → Sündenböcke) funktionieren noch. Demokratie bleibt nur stabil, wenn genügend Menschen sie verteidigen.`},
+{t:`Schreibe einen kurzen Post (z. B. Twitter/X) aus der Sicht einer Person von damals.`,b:[`Perspektive klären: Wer schreibt? An welchem Tag? Die Person weiß nicht, was später passiert!`,`Rezept: 1 Fakt + 1 Gefühl/Wertung + 1 Forderung + Hashtags. Kurz bleiben.`,`Sprache und Feindbild müssen zum Lager passen.`],l:`<b>Scheidemann, 9.11.1918:</b> „Der Kaiser hat abgedankt! Das Alte ist zusammengebrochen – es lebe die deutsche Republik. Jetzt braucht es Ruhe und Ordnung, keine Experimente nach russischem Vorbild. #Republik #9November“<br><br><b>Wiener Arbeiterin, 15.7.1927:</b> „Ein Kind und ein Invalide erschossen – und die Täter gehen frei?! Das ist keine Justiz, das ist Klassenjustiz. Wir ziehen zum Justizpalast. #Schattendorf #Schandurteil“<br><br><b>Leser der Reichspost, selber Tag:</b> „Ein Gericht hat entschieden. Wer jetzt Gebäude anzündet, will den roten Umsturz. Die Regierung muss endlich durchgreifen! #Ordnung #Justizpalast“<br><br><b>Arbeitsloser in Berlin, Juli 1932:</b> „Drei Jahre ohne Arbeit. Die Regierung kürzt nur und regiert per Notverordnung. Die alten Parteien hatten ihre Chance. #letzteHoffnung“ – (im Test dazuschreiben: Das ist die Sicht der Zeit, nicht deine.)`},
+{t:`Versetze dich in die Lage: Ein Schutzbündler am Abend des 15. Februar 1934.`,b:[`Ich-Form, konkrete Situation, Gefühle – aber mit richtigen Fakten.`,`Einbauen: Auslöser (Linz), Gegner (Bundesheer, Heimwehr), Ergebnis (Niederlage, Verbot), Blick nach vorn.`],l:`„Vier Tage haben wir gekämpft. Angefangen hat es in Linz, als sie im Hotel Schiff nach unseren Waffen suchten. Seit einem Jahr gibt es kein Parlament mehr, den Schutzbund haben sie verboten – irgendwann mussten wir uns wehren. Aber gegen das Bundesheer und die Heimwehr hatten wir keine Chance. Jetzt ist die Partei verboten, Genossen sind tot oder verhaftet. Dollfuß sagt, er rette Österreich vor Hitler. Aber wer soll dieses Österreich noch verteidigen, wenn er auf die Arbeiter schießen lässt?“`},
+{t:`Erkläre, warum der Austrofaschismus als Wegbereiter des Nationalsozialismus gilt.`,b:[`4 Argumente reichen. Jedes mit „weil“.`,`Schlusssatz: Was wollte das Regime selbst? (Nicht den Anschluss!)`],l:`<b>1.</b> Die Demokratie war seit 1933 abgeschafft – die Nazis mussten 1938 kein Parlament mehr beseitigen. <b>2.</b> 1934 wurde die Arbeiterbewegung zerschlagen, der stärkste Gegner der Nazis; viele Arbeiter wollten dieses Regime nicht verteidigen. <b>3.</b> Die Bevölkerung war an Diktatur, Führerkult, Einheitsbewegung, Zensur und Lager gewöhnt; Strukturen wie die Anhaltelager konnten übernommen werden. <b>4.</b> Wirtschaftliche Not und der alte Anschluss-Wunsch ließen viele auf Hitler hoffen; die illegalen Nazis profitierten von der Unzufriedenheit. <b>Aber:</b> Das Regime bekämpfte die Nazis und wollte Österreichs Unabhängigkeit – es hat den Anschluss ungewollt erleichtert.`},
+{t:`Erkläre am Beispiel Schattendorf, wie Medien politische Gegensätze verschärfen – und ziehe einen Vergleich zu heute.`,b:[`Erst die zwei Schlagzeilen gegenüberstellen.`,`Dann die Wirkung auf die Leser erklären.`,`Dann 2–3 Sätze Gegenwart.`],l:`Die Arbeiterzeitung schrieb „Von Frontkämpfern ermordet“, die Reichspost „Schutzbündlerüberfälle auf Frontkämpfer … Ein Lügenüberfall“. Beide Blätter mobilisieren die eigenen Leute und greifen den Gegner an; sachliche Information ist die Ausnahme. Wer nur eine Zeitung las, hielt die anderen für Mörder oder Lügner – Kompromisse wurden unmöglich, Gewalt erschien als Notwehr. <b>Heute</b> übernehmen Filterblasen in sozialen Medien diese Rolle: Algorithmen zeigen, was die eigene Meinung bestätigt und empört. Unterschied: Heute kann man leicht mehrere Quellen prüfen – man muss es nur tun.`},
+{t:`Beurteile: Soll an Engelbert Dollfuß in einem Museum erinnert werden?`,b:[`„Beurteilen“ = Für und Wider abwägen, dann begründet entscheiden.`,`Beide Perspektiven nennen (SPÖ-nah / ÖVP-nah), dann eigener Maßstab.`],l:`<b>Dafür, ihn zu würdigen:</b> Er stellte sich Hitler entgegen, verbot die NSDAP und wurde von Nazis ermordet. <b>Dagegen:</b> Er schaltete 1933 das Parlament aus, verbot Parteien, ließ 1934 auf Arbeiter schießen und errichtete Anhaltelager – er war ein Diktator. <b>Urteil (Beispiel):</b> Erinnern ja, ehren nein. Ein Museum ist sinnvoll, wenn es als kritischer Lernort beide Seiten zeigt und erklärt, wie eine Demokratie von innen zerstört wird. Eine Gedenkstätte, die ihn als Helden feiert, passt nicht zu einer demokratischen Republik.`}
+];
+
+/* ---------- Fragen rendern ---------- */
+let rn=0;
+function renderQ(q,key,done){
+ const ty=q.m?'m':q.s?'s':q.r?'r':'z',box=$('div','q'),body=$('div'),fb=$('div','fb'),btn=$('button','btn','Prüfen');
+ box.append($('div','',`<span class="tag">${{m:'Multiple Choice · 0 bis 4 können stimmen',s:'Eine Antwort stimmt',r:'Reihenfolge · der Reihe nach anklicken',z:'Zuordnen'}[ty]}${key&&ST.q[key]===1?' · <span class="solved">✓ schon gelöst</span>':''}</span><p>${q.m||q.s||q.r||q.z}</p>`),body);
+ let check;
+ if(ty=='m'){const it=shuf(q.a),rows=it.map(a=>{const l=$('label','opt',`<input type="checkbox"><span>${a[0]}</span>`);body.append(l);return l});
+  check=()=>{let ok=0;rows.forEach((l,i)=>{const a=it[i],g=l.firstChild.checked==!!a[1];ok+=g;l.classList.add(g?'ok':'bad');l.firstChild.disabled=true;l.append($('small','',(g?'Richtig beurteilt – ':'Falsch beurteilt – ')+(a[1]?'die Aussage stimmt.':'die Aussage stimmt nicht.')+(a[2]?' '+a[2]:'')))});return[ok,it.length]}}
+ else if(ty=='s'){const n='r'+(rn++),it=shuf(q.o.map((t,i)=>[t,i==0])),rows=it.map(a=>{const l=$('label','opt',`<input type="radio" name="${n}"><span>${a[0]}</span>`);body.append(l);return l});
+  check=()=>{let ok=0;rows.forEach((l,i)=>{const c=l.firstChild.checked;l.firstChild.disabled=true;if(it[i][1]){l.classList.add('ok');if(c)ok=1}else if(c)l.classList.add('bad')});return[ok,1]}}
+ else if(ty=='r'){let seq=[];const bs=shuf(q.i.map((t,i)=>[t,i])).map(([t,i])=>{const b=$('button','ord',`<b>·</b>${t}`);b.type='button';b.onclick=()=>{if(b.dataset.n)return;seq.push(i);b.dataset.n=seq.length;b.firstChild.textContent=seq.length;b.i=i};b.i=i;body.append(b);return b});
+  const rs=$('button','btn ghost','Auswahl löschen');rs.onclick=()=>{seq=[];bs.forEach(b=>{delete b.dataset.n;b.firstChild.textContent='·'})};body.append(rs);
+  check=()=>{let ok=0;rs.remove();bs.forEach(b=>{const g=b.dataset.n-1==b.i;ok+=g;b.classList.add(g?'ok':'bad');b.disabled=true});fb.append($('div','','Richtige Reihenfolge:<ol>'+q.i.map(t=>'<li>'+t+'</li>').join('')+'</ol>'));return[ok,q.i.length]}}
+ else{const rights=shuf(q.p.map(p=>p[1])),rows=q.p.map(p=>{const r=$('div','mrow',`<b>${p[0]}</b><select><option value="">– wählen –</option>${rights.map(x=>`<option>${x}</option>`).join('')}</select>`);body.append(r);return r});
+  check=()=>{let ok=0;rows.forEach((r,i)=>{const s=r.lastChild,g=s.value==q.p[i][1];ok+=g;r.classList.add(g?'ok':'bad');s.disabled=true;if(!g)r.append($('small','','Richtig: '+q.p[i][1]))});return[ok,q.p.length]}}
+ btn.onclick=()=>{const[ok,n]=check(),full=ok==n;btn.remove();
+  fb.prepend($('div','',`<strong class="${full?'g':'r'}">${full?'Alles richtig!':ty=='s'?'Leider falsch.':ok+' von '+n+' richtig.'}</strong> ${q.e||''}`));
+  const ag=$('button','btn ghost','Nochmal versuchen');ag.onclick=()=>box.replaceWith(renderQ(q,key,done));fb.append(ag);done&&done(ok,n,full)};
+ box.append(btn,fb);return box}
+
+/* ---------- Seiten ---------- */
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+function stat(s){if(!s.q)return null;let r=0;s.q.forEach((_,i)=>{if(ST.q[s.id+'-'+i]===1)r++});return[r,s.q.length]}
+function drawNav(cur){nav.innerHTML='';let g='',tr=0,tn=0;S.forEach(s=>{if(s.g!=g){g=s.g;nav.append($('h4','',g))}const st=stat(s),a=$('a',(s.id==cur?'on ':'')+(st&&st[0]==st[1]?'done':''),`<span>${s.t}</span>`+(st?`<em>${st[0]==st[1]?'✓ ':''}${st[0]}/${st[1]}</em>`:''));a.href='#'+s.id;nav.append(a);if(st){tr+=st[0];tn+=st[1]}});
+ document.querySelector('#prog i').style.width=(tr/tn*100)+'%';document.getElementById('pt').textContent=tr+' / '+tn+' Fragen gelöst';const on=nav.querySelector('.on');on&&on.scrollIntoView({block:'nearest',inline:'center'})}
+function show(id){const ix=Math.max(0,S.findIndex(s=>s.id==id)),s=S[ix];ST.cur=s.id;save();main.innerHTML='';
+ if(s.f)s.f();else{
+  main.append($('div','',`<span class="pill ${s.L}">${s.L=='D'?'Deutschland':'Österreich'}</span><h2>${s.t}</h2><p class="lead">${s.l}</p>`));
+  main.append($('div','card',`<h3>Kurz &amp; klar</h3><ul>${s.k.map(x=>'<li>'+x+'</li>').join('')}</ul>`));
+  if(s.x)main.append($('div','',s.x));
+  main.append($('div','card zus',`<h3>Zusammenhang – das will der Lehrer hören</h3><p>${s.z}</p>`));
+  if(s.p)main.append($('div','card pers',`<h3>Personen &amp; ihre Schlüsselrolle</h3>${s.p.map(k=>`<span><b>${P[k][0]}</b> – ${P[k][1]}.</span>`).join('')}`));
+  main.append($('div','card heute',`<h3>Gegenwartsbezug</h3><p>${s.h}</p>`));
+  main.append($('h3','sec',`Jetzt du: ${s.q.length} Fragen`));
+  s.q.forEach((q,i)=>{const key=s.id+'-'+i;main.append(renderQ(q,key,(ok,n,full)=>{ST.q[key]=full?1:(ST.q[key]===1?1:0);save();drawNav(s.id)}))})}
+ const f=$('div','foot');if(ix>0){const b=$('button','btn ghost','← Zurück');b.onclick=()=>location.hash=S[ix-1].id;f.append(b)}else f.append($('span'));
+ if(ix<S.length-1){const b=$('button','btn','Weiter: '+S[ix+1].t+' →');b.onclick=()=>location.hash=S[ix+1].id;f.append(b)}
+ main.append(f);drawNav(s.id);scrollTo(0,0)}
+
+function start(){main.append($('div','',`<span class="pill">8C · GSK</span><h2>Test am 11.12.2026</h2><p class="lead">Stoff: <b>Weimarer Republik und NSDAP</b> sowie <b>Österreich 1918–1938</b>. Alles hier folgt deinen Arbeitsblättern, dem Infoblatt und deinen Notizen.</p>`));
+ main.append($('div','card',`<h3>So arbeitest du das durch</h3><ul><li>14 kurze Abschnitte. Jeder beginnt mit <b>„Kurz &amp; klar“</b> (2–3 Minuten lesen), dann kommen <b>sofort Fragen</b>.</li><li>Lies immer auch den gelben Kasten <b>„Zusammenhang“</b> – das ist der Stoff für Blatt 2.</li><li>Zum Schluss: <b>Personen-Trainer</b>, <b>Blatt 2 üben</b>, <b>Probetest</b>.</li><li>Zeit: rund 10 Minuten pro Abschnitt, insgesamt etwa 2,5 Stunden. Dein Fortschritt wird in diesem Browser gespeichert.</li></ul>`));
+ main.append($('div','card zus',`<h3>Der rote Faden – gilt für beide Länder</h3>`+flow([`Verlorener Krieg`,`Ungeliebte Republik`,`Wirtschaftskrise`,`Radikalisierung, bewaffnete Lager`,`Regieren ohne Parlament`,`Diktatur`])+`<p>Wenn du bei einer offenen Frage nicht weiterweißt: Hänge dich an diese Kette.</p>`));
+ main.append($('div','card',`<h3>Blatt 1: So knackst du die MC-Fragen</h3><ul><li>Behandle <b>jede der vier Aussagen einzeln</b> als Richtig-oder-falsch-Frage. Es können 0, 1, 2, 3 oder 4 stimmen.</li><li><b>Falle Personen:</b> Scheidemann ↔ Liebknecht · Ebert ↔ Hindenburg · Dollfuß ↔ Schuschnigg · Renner ↔ Seipel.</li><li><b>Falle Verträge:</b> Versailles = Deutschland, St. Germain = Österreich.</li><li><b>Falle „gewählt“:</b> Hitler wurde <i>ernannt</i>, nicht mit Mehrheit gewählt. Der Putsch war 1923, nicht 1933.</li><li><b>Falle Zuordnung:</b> Schutzbund = rot, Heimwehr = schwarz. Dollfuß verbot die NSDAP – und wurde von Nazis ermordet.</li><li><b>Falle Ursache/Folge:</b> Erst Freispruch, dann Justizpalastbrand. Erst Krise, dann Wahlerfolge.</li><li>Misstraue Wörtern wie <i>alle, nie, nur, sofort</i>.</li></ul>`));
+ main.append($('div','card',`<h3>Die wenigen Jahreszahlen, die du brauchst</h3><table><tr><th>Jahr</th><th>Deutschland</th><th>Österreich</th></tr><tr><td><b>1918</b></td><td>Kriegsende, Republik (9.11.)</td><td>Republik (12.11.)</td></tr><tr><td><b>1919</b></td><td>Versailles, Weimarer Verfassung</td><td>St. Germain, Anschlussverbot</td></tr><tr><td><b>1923</b></td><td>Inflation, Hitler-Putsch</td><td></td></tr><tr><td><b>1927</b></td><td></td><td>Schattendorf, Justizpalastbrand</td></tr><tr><td><b>1929</b></td><td colspan="2">Börsenkrach → Weltwirtschaftskrise</td></tr><tr><td><b>1930</b></td><td>NSDAP 18,3 %, Notverordnungen</td><td>Korneuburger Eid, letzte freie Wahl</td></tr><tr><td><b>1933</b></td><td>Hitler Reichskanzler (30.1.)</td><td>Parlament ausgeschaltet (4.3.)</td></tr><tr><td><b>1934</b></td><td></td><td>Bürgerkrieg (Feb.), Dollfuß ermordet (Juli)</td></tr><tr><td><b>1938</b></td><td colspan="2">„Anschluss“ (12.3.)</td></tr></table>`));
+ main.append($('div','card',`<h3>Ehrlicher Hinweis</h3><p>Das Terra-X-Video und die Doku „Der Traum vom christlichen Staat“ konnte ich nicht ansehen. Dort habe ich mich an deine Arbeitsaufträge und Notizen gehalten und mit gesichertem Geschichtswissen ergänzt (z. B. Italiens Interessen, Erinnerungskultur, Dollfuß-Museum). Wenn deine Mitschrift etwas anders sagt, gilt deine Mitschrift.</p>`))}
+
+function pers(){main.append($('div','',`<span class="pill">Training</span><h2>Personen-Trainer</h2><p class="lead">Erst die Rolle lesen und den Namen raten, dann aufklappen. Unten wartet ein Quiz mit 10 zufälligen Personen.</p>`));
+ [['D','Deutschland'],['Ö','Österreich']].forEach(([l,n])=>{const c=$('div','card',`<h3>${n}</h3>`);Object.values(P).filter(p=>p[2]==l).forEach(p=>c.append($('details','',`<summary>${p[1]}</summary><b>→ ${p[0]}</b>`)));main.append(c)});
+ main.append($('h3','sec','Quiz: Wer war das?'));const all=Object.values(P);
+ shuf(all).slice(0,10).forEach(p=>{const o=shuf(all.filter(x=>x!=p&&x[2]==p[2])).slice(0,3).map(x=>x[0]);main.append(renderQ({s:p[1]+'.',o:[p[0],...o]}))});
+ const b=$('button','btn ghost','Neue 10 Personen');b.onclick=()=>show('pers');main.append(b)}
+
+function offen(){main.append($('div','',`<span class="pill">Training</span><h2>Blatt 2: Offene Aufgaben</h2><p class="lead">Zwei bis drei solcher Aufgaben kommen. Schreib zuerst selbst (Stichworte reichen), dann vergleiche mit der Musterlösung.</p>`));
+ main.append($('div','card',`<h3>Erst das Signalwort lesen</h3><ul><li><b>Nenne / Gib wieder / Skizziere</b> – kurz aufzählen oder Ablauf zeigen. Keine Begründung nötig.</li><li><b>Erkläre / Vergleiche / Analysiere</b> – Gründe und Zusammenhänge („weil“, „deshalb“, „im Gegensatz dazu“).</li><li><b>Beurteile / Bewerte</b> – Für und Wider, dann eigenes begründetes Urteil.</li><li><b>Kreativ (Post, Tagebuch, Rede)</b> – Perspektive und Datum beachten, echte Fakten einbauen.</li></ul>`));
+ O.forEach((o,i)=>{const c=$('div','q',`<span class="tag">Aufgabe ${i+1}</span><p>${o.t}</p>`),ta=$('textarea');ta.placeholder='Deine Antwort …';ta.value=ST.o[i]||'';ta.oninput=()=>{ST.o[i]=ta.value;save()};
+  c.append(ta,$('details','',`<summary>Bauplan (Tipp)</summary><ul>${o.b.map(x=>'<li>'+x+'</li>').join('')}</ul>`),$('details','',`<summary>Musterlösung</summary><div>${o.l}</div>`));main.append(c)})}
+
+function probe(){main.append($('div','',`<span class="pill">Training</span><h2>Probetest (Blatt 1)</h2><p class="lead">12 zufällige Multiple-Choice-Fragen aus dem ganzen Stoff – wie im Test: Bei jeder Frage können 0 bis 4 Aussagen stimmen.</p>`));
+ let ok=0,n=0,d=0;const sc=$('div','score','Noch nichts geprüft.');main.append(sc);
+ const pool=S.flatMap(s=>(s.q||[]).filter(q=>q.m));
+ shuf(pool).slice(0,12).forEach(q=>main.append(renderQ(q,null,(a,b)=>{ok+=a;n+=b;d++;sc.textContent=`${d} von 12 Fragen geprüft · ${ok} von ${n} Aussagen richtig beurteilt (${Math.round(ok/n*100)} %)`})));
+ const b=$('button','btn ghost','Neuer Probetest');b.onclick=()=>show('test');main.append(b)}
+
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||ST.cur||'start');
+</script>
+</body>
+</html>
